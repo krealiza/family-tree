@@ -51,6 +51,6 @@ window.FAMILY = {
     {id: 'keizha-kaye-pagador', name: 'Keizha Kaye Pagador', birthday: '11-27', parents: ['kimmy-pagador', 'roy-pagador']},
     {id: 'king-pagador', name: 'King Pagador', birthday: '12-22', parents: ['kimmy-pagador', 'roy-pagador']},
     {id: 'kayleen-pagador', name: 'Kayleen Pagador', birthday: '02-20', parents: ['kimmy-pagador', 'roy-pagador']},
-    {id: 'aiden-taala-elumba', name: 'Aiden Taala Elumba', birthday: '05-19', parents: ['james-erwin-elumba', 'christine-jackie-taala-elumba']},
+    {id: 'aiden-taala-elumba', name: 'Aiden Nicklaus Taala Elumba', birthday: '05-19', parents: ['james-erwin-elumba', 'christine-jackie-taala-elumba']},
   ],
 };
