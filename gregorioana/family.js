@@ -20,16 +20,16 @@ window.FAMILY = {
     {id: 'ana-sorronda-realiza', name: 'Ana Sorronda Realiza'},
 
     // Their son Jose, and Josefa
-    {id: 'jose-realiza', name: 'Jose Realiza', parents: ['gregorio-realiza', 'ana-sorronda-realiza'], spouse: 'josefa-estera-realiza', photos: [{src: 'photos/jose-realiza-myheritage.jpg', caption: 'From the MyHeritage family site'}]},
-    {id: 'josefa-estera-realiza', name: 'Josefa Estera Realiza', photos: [{src: 'photos/josefa-estera-realiza-myheritage.jpg', caption: 'From the MyHeritage family site'}]},
+    {id: 'jose-realiza', name: 'Jose Realiza', parents: ['gregorio-realiza', 'ana-sorronda-realiza'], spouse: 'josefa-estera-realiza', photos: [{src: 'photos/jose-realiza-myheritage.jpg', caption: 'From the MyHeritage family site'}, {src: 'photos/jose-realiza-myheritage-2.jpg', caption: 'From the MyHeritage family site'}]},
+    {id: 'josefa-estera-realiza', name: 'Josefa Estera Realiza', photos: [{src: 'photos/josefa-estera-realiza-myheritage.jpg', caption: 'From the MyHeritage family site'}, {src: 'photos/josefa-estera-realiza-myheritage-2.jpg', caption: 'From the MyHeritage family site'}]},
 
     // Grandson Cirilo (Lolo Eloy), and Felicisima (Lola Sima)
-    {id: 'cirilo-estera-realiza', name: 'Cirilo Estera Realiza', birthday: '07-04', parents: ['jose-realiza', 'josefa-estera-realiza'], spouse: 'felicisima-baje-realiza', note: 'Known as Lolo Eloy.', photos: [{src: 'photos/cirilo-estera-realiza-myheritage.jpg', caption: 'From the MyHeritage family site'}]},
+    {id: 'cirilo-estera-realiza', name: 'Cirilo Estera Realiza', birthday: '07-04', parents: ['jose-realiza', 'josefa-estera-realiza'], spouse: 'felicisima-baje-realiza', note: 'Known as Lolo Eloy.', photos: [{src: 'photos/cirilo-estera-realiza-myheritage.jpg', caption: 'From the MyHeritage family site'}, {src: 'photos/cirilo-estera-realiza-myheritage-2.jpg', caption: 'From the MyHeritage family site'}]},
     {id: 'felicisima-baje-realiza', name: 'Felicisima Baje Realiza', birthday: '08-06', note: 'Known as Lola Sima.', photos: [{src: 'photos/felicisima-baje-realiza-myheritage.jpg', caption: 'From the MyHeritage family site'}]},
 
     // Great-grandchildren, and the people they married
     {id: 'cel-realiza', name: 'Cel Realiza', birthday: '07-28', parents: ['cirilo-estera-realiza', 'felicisima-baje-realiza'], spouse: 'melchora-carabuena-realiza', photos: [{src: 'photos/cel-realiza-myheritage.jpg', caption: 'From the MyHeritage family site'}]},
-    {id: 'melchora-carabuena-realiza', name: 'Melchora Carabuena Realiza', birthday: '01-06', photos: [{src: 'photos/melchora-carabuena-realiza-myheritage.jpg', caption: 'From the MyHeritage family site'}]},
+    {id: 'melchora-carabuena-realiza', name: 'Melchora Carabuena Realiza', birthday: '01-06', photos: [{src: 'photos/melchora-carabuena-realiza-myheritage.jpg', caption: 'From the MyHeritage family site'}, {src: 'photos/melchora-carabuena-realiza-myheritage-2.jpg', caption: 'From the MyHeritage family site'}]},
     {id: 'nerio-realiza', name: 'Nerio Realiza', birthday: '05-12', parents: ['cirilo-estera-realiza', 'felicisima-baje-realiza'], spouse: 'arlene-mar-realiza', photos: [{src: 'photos/nerio-realiza.jpg', caption: 'Portrait'}, {src: 'photos/nerio-realiza-2.jpg', caption: 'With the family'}, {src: 'photos/nerio-realiza-3.jpg', caption: 'With Arlene'}, {src: 'photos/nerio-realiza-myheritage.jpg', caption: 'From the MyHeritage family site'}]},
     {id: 'arlene-mar-realiza', name: 'Arlene Mar Realiza', birthday: '05-11', photos: [{src: 'photos/arlene-mar-realiza.jpg', caption: 'Profile picture'}, {src: 'photos/arlene-mar-realiza-2.jpg', caption: 'Profile picture'}, {src: 'photos/arlene-mar-realiza-3.jpg', caption: 'With the family'}, {src: 'photos/arlene-mar-realiza-myheritage.jpg', caption: 'From the MyHeritage family site'}]},
     {id: 'luchi-realiza', name: 'Luchi Realiza', parents: ['cirilo-estera-realiza', 'felicisima-baje-realiza']},
@@ -39,7 +39,7 @@ window.FAMILY = {
 
     // Great-great-grandchildren, and the people they married
     {id: 'karl-realiza', name: 'Karl Realiza', birthday: '11-02', parents: ['cel-realiza', 'melchora-carabuena-realiza'], spouse: 'syve-suma-realiza', photos: [{src: 'photos/karl-realiza.jpg', caption: 'Profile picture'}, {src: 'photos/karl-realiza-myheritage.jpg', caption: 'From the MyHeritage family site'}]},
-    {id: 'syve-suma-realiza', name: 'Syve Suma Realiza', birthday: '08-03', photos: [{src: 'photos/syve-suma-realiza.jpg', caption: 'Profile picture'}, {src: 'photos/syve-suma-realiza-2.jpg', caption: 'With one of the kids'}, {src: 'photos/syve-suma-realiza-3.jpg', caption: 'In the recording studio'}, {src: 'photos/syve-suma-realiza-myheritage.jpg', caption: 'From the MyHeritage family site'}]},
+    {id: 'syve-suma-realiza', name: 'Syve Suma Realiza', birthday: '08-03', photos: [{src: 'photos/syve-suma-realiza.jpg', caption: 'Profile picture'}, {src: 'photos/syve-suma-realiza-2.jpg', caption: 'With one of the kids'}, {src: 'photos/syve-suma-realiza-3.jpg', caption: 'In the recording studio'}, {src: 'photos/syve-suma-realiza-myheritage.jpg', caption: 'From the MyHeritage family site'}, {src: 'photos/syve-suma-realiza-myheritage-2.jpg', caption: 'From the MyHeritage family site'}]},
     {id: 'kimmy-pagador', name: 'Kimmy Pagador', birthday: '07-08', parents: ['cel-realiza', 'melchora-carabuena-realiza'], spouse: 'roy-pagador', photos: [{src: 'photos/kimmy-pagador.jpg', caption: 'With Roy and the kids'}, {src: 'photos/kimmy-pagador-2.jpg', caption: 'With her son'}, {src: 'photos/kimmy-pagador-3.jpg', caption: 'Profile picture'}, {src: 'photos/kimmy-pagador-myheritage.jpg', caption: 'From the MyHeritage family site'}]},
     {id: 'roy-pagador', name: 'Roy Pagador', birthday: '01-11', photos: [{src: 'photos/roy-pagador.jpg', caption: 'Profile picture'}, {src: 'photos/roy-pagador-2.jpg', caption: 'With his daughters'}, {src: 'photos/roy-pagador-3.jpg', caption: 'With a newborn'}, {src: 'photos/roy-pagador-myheritage.jpg', caption: 'From the MyHeritage family site'}]},
     {id: 'kris-realiza', name: 'Kris Realiza', birthday: '09-21', parents: ['cel-realiza', 'melchora-carabuena-realiza'], photos: [{src: 'photos/kris-realiza.jpg', caption: 'By the sea'}, {src: 'photos/kris-realiza-2.jpg', caption: 'On a bike ride'}, {src: 'photos/kris-realiza-myheritage.jpg', caption: 'From the MyHeritage family site'}]},
@@ -193,7 +193,7 @@ window.FAMILY = {
     {id: 'ma-luz-olmogues', name: 'Ma. Luz Olmogues', parents: ['felisa-realiza', 'ignacio-olmogues'], spouse: 'mansueto-navaja-sr'},
     {id: 'mansueto-navaja-sr', name: 'Mansueto Navaja Sr.'},
     {id: 'feliciano-labadan', name: 'Feliciano Labadan', spouse: 'ma-luz-olmogues'},
-    {id: 'catherine-navaja', name: 'Catherine Navaja', parents: ['ma-luz-olmogues', 'mansueto-navaja-sr'], spouse: 'edgardo-cohena', photos: [{src: 'photos/catherine-navaja-myheritage.jpg', caption: 'From the MyHeritage family site'}]},
+    {id: 'catherine-navaja', name: 'Catherine Navaja', parents: ['ma-luz-olmogues', 'mansueto-navaja-sr'], spouse: 'edgardo-cohena', photos: [{src: 'photos/catherine-navaja-myheritage.jpg', caption: 'From the MyHeritage family site'}, {src: 'photos/catherine-navaja-myheritage-2.jpg', caption: 'From the MyHeritage family site'}]},
     {id: 'edgardo-cohena', name: 'Edgardo Cohena', photos: [{src: 'photos/edgardo-cohena-myheritage.jpg', caption: 'From the MyHeritage family site'}]},
     {id: 'cathy-cohena', name: 'Cathy Cohena', parents: ['catherine-navaja', 'edgardo-cohena'], photos: [{src: 'photos/cathy-cohena-myheritage.jpg', caption: 'From the MyHeritage family site'}]},
     {id: 'dorine-cohena', name: 'Dorine Cohena', parents: ['catherine-navaja', 'edgardo-cohena'], photos: [{src: 'photos/dorine-cohena-myheritage.jpg', caption: 'From the MyHeritage family site'}]},
@@ -232,6 +232,6 @@ window.FAMILY = {
 
     // Jose and Josefa's daughter Macrina, Leonardo, and their family
     {id: 'macrina-realiza', name: 'Macrina Realiza', parents: ['jose-realiza', 'josefa-estera-realiza'], spouse: 'leonardo-tagaro', photos: [{src: 'photos/macrina-realiza-myheritage.jpg', caption: 'From the MyHeritage family site'}]},
-    {id: 'leonardo-tagaro', name: 'Leonardo Tagaro', photos: [{src: 'photos/leonardo-tagaro-myheritage.jpg', caption: 'From the MyHeritage family site'}]},
+    {id: 'leonardo-tagaro', name: 'Leonardo Tagaro', photos: [{src: 'photos/leonardo-tagaro-myheritage.jpg', caption: 'From the MyHeritage family site'}, {src: 'photos/leonardo-tagaro-myheritage-2.jpg', caption: 'From the MyHeritage family site'}]},
   ],
 };
