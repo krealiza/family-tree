@@ -14,10 +14,12 @@
     <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
     <input id="q" type="search" list="names" placeholder="Find a person" autocomplete="off" aria-label="Find a person">
   </label>
+  <button class="hide" id="hide" aria-label="Hide the title bar" title="Hide the title bar (H)"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 </header>
 
 <main id="stage" aria-label="Family tree. Drag to move, scroll or pinch to zoom.">
   <div id="world"><svg id="lines" aria-hidden="true"></svg></div>
+  <button class="showhead ui" id="showhead" aria-label="Show the title bar" title="Show the title bar (H)"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="ttl2"></span></button>
   <p class="hint ui" id="hint"><span class="mouse">Drag to move · Scroll or pinch to zoom · Click anyone for their photos</span><span class="tap">Drag to move · Pinch to zoom · Tap anyone for photos</span></p>
   <div class="zoom ui">
     <button id="zin" aria-label="Zoom in"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
@@ -48,12 +50,16 @@
 `);
   document.title = F.title ? F.title + ' family tree' : 'Family tree';
   document.querySelector('#ttl').textContent = F.title || 'Family tree';
+  document.querySelector('#ttl2').textContent = F.title || 'Family tree';
   document.querySelector('#fnote').textContent = F.note ? ' · ' + F.note : '';
   if (location.protocol === 'file:') document.querySelector('.back').href = '../index.html';
   if (!people.length) {
     document.querySelector('#stage').insertAdjacentHTML('beforeend', '<p class="empty">No people yet. Add them to family.js in this folder.</p>');
+    document.querySelector('#hide').hidden = true;
     return;
   }
+  // The title bar can be hidden to give the tree more room; the choice is remembered.
+  try { if (localStorage.getItem('ftHead') === 'off') document.body.classList.add('head-off'); } catch {}
 
   /* ---------- helpers ---------- */
   const $ = s => document.querySelector(s);
@@ -407,6 +413,21 @@
   const sro = new ResizeObserver(() => { sr = stage.getBoundingClientRect(); apply(); });
   sro.observe(stage);
 
+  /* ---------- hide or show the title bar ---------- */
+  const hideBtn = $('#hide'), showBtn = $('#showhead');
+  function setHead(off, focus) {
+    const same = f => Math.abs(view.k - f.k) < .002 && Math.abs(view.x - f.x) < 2 && Math.abs(view.y - f.y) < 2;
+    const minK = [0, .45].find(m => same(fitView(m)));
+    document.body.classList.toggle('head-off', off);
+    try { localStorage.setItem('ftHead', off ? 'off' : 'on'); } catch {}
+    sr = stage.getBoundingClientRect();
+    // Whole tree on screen: fit it again to the new size. Otherwise the tree moves with the edge of the screen.
+    if (minK !== undefined) animateTo(fitView(minK), 320); else apply();
+    if (focus) (off ? showBtn : hideBtn).focus();
+  }
+  hideBtn.addEventListener('click', e => setHead(true, e.detail === 0));
+  showBtn.addEventListener('click', e => setHead(false, e.detail === 0));
+
   /* ---------- person panel and photo carousel ---------- */
   const track = $('#track'), dotsEl = $('#dots'), count = $('#count'), prev = $('#prev'), next = $('#next'), rel = $('#rel');
   let idx = 0;
@@ -469,13 +490,14 @@
 
   /* ---------- keyboard and search ---------- */
   addEventListener('keydown', e => {
-    if (e.target.matches('input,textarea')) { if (e.key === 'Escape') e.target.blur(); return; }
+    if (e.target.matches?.('input,textarea')) { if (e.key === 'Escape') e.target.blur(); return; }
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.key === 'Escape' && isOpen()) close();
     else if (isOpen() && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) go(idx + (e.key === 'ArrowRight' ? 1 : -1));
     else if (e.key === '+' || e.key === '=') zoomBy(1.35);
     else if (e.key === '-' || e.key === '_') zoomBy(1 / 1.35);
     else if (e.key === '0') animateTo(fitView());
+    else if (e.key === 'h' || e.key === 'H') setHead(!document.body.classList.contains('head-off'));
     else if (e.key.startsWith('Arrow')) { stop(); const d = 90; view.x += e.key === 'ArrowLeft' ? d : e.key === 'ArrowRight' ? -d : 0; view.y += e.key === 'ArrowUp' ? d : e.key === 'ArrowDown' ? -d : 0; apply(); }
     else return;
     e.preventDefault();

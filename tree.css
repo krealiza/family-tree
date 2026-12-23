@@ -16,7 +16,7 @@
 html,body{height:100%;margin:0}
 body{display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow:hidden}
 button{font:inherit;color:inherit}
-header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 28px;padding:18px max(4vw,16px) 16px}
+header{position:relative;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 28px;padding:18px max(4vw,16px) 16px}
 h1{font:600 clamp(28px,4vw,46px)/1.05 Fraunces,Georgia,serif;margin:0;letter-spacing:-.01em}
 header p{margin:6px 0 0;color:var(--soft);font-size:15px}
 .search{display:flex;align-items:center;gap:8px;height:48px;padding:0 8px 0 16px;background:var(--card);border-radius:999px;box-shadow:0 1px 3px var(--sh);flex:0 1 320px;color:var(--soft)}
@@ -101,3 +101,13 @@ body.has-panel .hint{opacity:0}
 .nophoto{display:grid;place-items:center;width:100%;aspect-ratio:4/3;border-radius:16px;color:#fff;font:600 72px/1 Fraunces,Georgia,serif;opacity:.9}
 .yr:empty,#pyrs:empty{display:none}
 #count[hidden]{display:none}
+.hide{position:absolute;top:10px;right:max(4vw,16px);width:44px;height:44px;border:0;border-radius:12px;background:none;color:var(--soft);display:grid;place-items:center;cursor:pointer}
+.hide:hover{background:var(--card);color:var(--ink)}
+.hide:focus-visible,.showhead:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.showhead{position:absolute;z-index:1;top:16px;left:16px;display:none;align-items:center;gap:6px;height:44px;max-width:calc(100% - 32px);padding:0 18px 0 12px;border:0;border-radius:999px;
+  background:var(--card);box-shadow:0 2px 10px var(--sh);cursor:pointer;font:600 18px/1 Fraunces,Georgia,serif}
+.showhead span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.showhead:hover{box-shadow:0 2px 10px var(--sh),inset 0 0 0 2px var(--line)}
+body.head-off header,.hide[hidden]{display:none}
+body.head-off .showhead{display:flex}
+@media (max-width:760px){header>div{padding-right:48px}}
