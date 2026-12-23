@@ -62,7 +62,7 @@
   const avg = a => a.reduce((s, v) => s + v, 0) / a.length;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const wideMQ = matchMedia('(min-width: 761px)');
-  const yrs = p => p.died ? `${p.born} – ${p.died}` : `Born ${p.born}`;
+  const yrs = p => p.born != null && p.died != null ? `${p.born} – ${p.died}` : p.born != null ? `Born ${p.born}` : p.died != null ? `Died ${p.died}` : '';
 
   /* ---------- family links ---------- */
   const byId = new Map(people.map(p => [p.id, p]));
@@ -184,25 +184,31 @@
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">${defs}<g${t ? ' filter="url(#era)"' : ''}>${sc.back(r)}${figs}${sc.front ? sc.front(r, n, base) : ''}</g>${t ? '<rect width="400" height="300" fill="url(#vg)"/>' : ''}</svg>`;
   }
   const uri = svg => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-  for (const p of people) {
-    const list = p.photos && p.photos.length ? p.photos : [{scene: 'portrait', year: p.born + 30, caption: p.name}];
-    p.pics = list.map(ph => ({src: ph.src || uri(draw(p, ph)), caption: ph.caption || ''}));
-  }
+  for (const p of people) p.pics = (p.photos || []).map(ph => ({src: ph.src || uri(draw(p, ph)), caption: ph.caption || ''}));
+  const words = p => String(p.name).trim().split(/\s+/);
+  const initials = p => { const w = words(p); return ((w[0] || '?')[0] + (w.length > 1 ? w[w.length - 1][0] : '')).toUpperCase(); };
+  const TONES = ['#3f7d6e', '#8a5a44', '#5b6aa0', '#9a6b2f', '#7c5d8c', '#4f7a3a', '#a0525a', '#3d6f8f'];
+  const tone = p => { let h = 0; for (const c of words(p).pop().toLowerCase()) h = (h * 31 + c.charCodeAt(0)) >>> 0; return TONES[h % TONES.length]; };
+  const face = p => p.pics.length ? `<img src="${esc(p.pics[0].src)}" alt="" draggable="false">` : `<span class="ini" style="background:${tone(p)}">${esc(initials(p))}</span>`;
 
   /* ---------- tree layout ---------- */
-  const CW = 160, CH = 204, CG = 40, GAP = 36, FGAP = 90, ROW = 300, PY = 64, LEFT = 170, PAD = 64;
-  const gen = new Map();
-  const genOf = p => {
-    if (gen.has(p.id)) return gen.get(p.id);
-    gen.set(p.id, 0);
-    let g = 0;
-    if (p.parents.length) g = Math.max(...p.parents.map(id => genOf(byId.get(id)))) + 1;
-    else if (p.spouse && byId.get(p.spouse).parents.length) g = genOf(byId.get(p.spouse));
-    gen.set(p.id, g);
-    return g;
-  };
-  people.forEach(genOf);
+  const CW = 160, CH = 204, CG = 40, GAP = 36, FGAP = 90, ROW = 300, PY = 64, PAD = 64;
+  const gen = new Map(people.map(p => [p.id, 0]));
+  for (let it = 0, changed = true; changed && it < people.length * 3 + 10; it++) {
+    changed = false;
+    const lift = (q, v) => { if (v > gen.get(q.id)) { gen.set(q.id, v); changed = true; } };
+    for (const p of people) {
+      for (const id of p.parents) lift(p, gen.get(id) + 1);
+      if (p.spouse) { const sp = byId.get(p.spouse); lift(p, gen.get(sp.id)); lift(sp, gen.get(p.id)); }
+      if (p.kids.length) { const hi = Math.max(...p.kids.map(id => gen.get(id))); for (const id of p.kids) lift(byId.get(id), hi); }
+      if (p.kids.length) lift(p, Math.min(...p.kids.map(id => gen.get(id))) - 1);
+    }
+  }
+  const g0 = Math.min(...gen.values());
+  for (const [k, v] of gen) gen.set(k, v - g0);
   const G = Math.max(...gen.values()) + 1;
+  const labels = Array.from({length: G}, (_, g) => { const bs = people.filter(q => gen.get(q.id) === g && q.born != null).map(q => q.born); if (!bs.length) return ''; const lo = Math.min(...bs), hi = Math.max(...bs); return lo === hi ? String(lo) : lo + '–' + hi; });
+  const LEFT = labels.some(Boolean) ? 170 : 0;
   const rows = Array.from({length: G}, () => []);
   const unitOf = new Map();
   for (const p of people) {
@@ -226,11 +232,11 @@
   const down = g => resolve(rows[g], rows[g].map(u => { const v = u.m.filter(q => q.parents.length).map(q => pc(q) - off(u, q)); return v.length ? avg(v) : u.x; }));
   const up = g => resolve(rows[g], rows[g].map(u => { const k = [...new Set(u.m.flatMap(q => q.kids))]; return k.length ? avg(k.map(id => X(byId.get(id)))) : u.x; }));
 
-  let run = 0;
-  rows[0].forEach(u => { u.x = run + u.w / 2; run += u.w + FGAP; });
-  for (let g = 1; g < G; g++) {
-    const row = rows[g];
-    row.forEach(u => { const bl = u.m.filter(q => q.parents.length); u.key = bl.length ? avg(bl.map(pc)) : 0; u.by = Math.min(...(bl.length ? bl : u.m).map(q => q.born)); });
+  rows.forEach(row => { let run = 0; row.forEach(u => { u.x = run + u.w / 2; run += u.w + FGAP; }); });
+  const parX = u => { const v = u.m.filter(q => q.parents.length).map(pc); return v.length ? avg(v) : null; };
+  const kidX = u => { const k = [...new Set(u.m.flatMap(q => q.kids))]; return k.length ? avg(k.map(id => X(byId.get(id)))) : null; };
+  function order(row, keyOf) {
+    row.forEach(u => { const k = keyOf(u); u.key = k == null ? u.x : k; u.by = Math.min(...u.m.map(q => q.born ?? 9999)); });
     row.sort((a, b) => a.key - b.key || a.by - b.by);
     row.forEach((u, i) => {
       if (u.m.length < 2) return;
@@ -243,7 +249,11 @@
       row.forEach((v, j) => { if (j !== i && v.m.some(sib)) { if (j < i) L++; else R++; } });
       u.m = (R > L || (R === L && i < row.length / 2)) ? [inl, bl] : [bl, inl];
     });
-    down(g);
+    resolve(row, row.map(u => u.key));
+  }
+  for (let pass = 0; pass < 6; pass++) {
+    for (let g = 1; g < G; g++) order(rows[g], parX);
+    for (let g = G - 2; g >= 0; g--) order(rows[g], kidX);
   }
   for (let it = 0; it < 8; it++) { for (let g = G - 2; g >= 0; g--) up(g); for (let g = 1; g < G; g++) down(g); }
 
@@ -258,8 +268,9 @@
   const stage = $('#stage'), world = $('#world'), lines = $('#lines');
   let s = '';
   for (let g = 0; g < G; g++) {
-    const top = PAD + g * ROW, bs = people.filter(q => gen.get(q.id) === g).map(q => q.born), lo = Math.min(...bs), hi = Math.max(...bs);
-    s += `<rect class="band" x="${PAD / 2}" y="${top - 26}" width="${WW - PAD}" height="${CH + 52}" rx="30"/><text class="g1" x="${PAD / 2 + 26}" y="${top + CH / 2 - 8}">Born</text><text class="g2" x="${PAD / 2 + 26}" y="${top + CH / 2 + 20}">${lo === hi ? lo : lo + '–' + hi}</text>`;
+    const top = PAD + g * ROW;
+    s += `<rect class="band" x="${PAD / 2}" y="${top - 26}" width="${WW - PAD}" height="${CH + 52}" rx="30"/>`;
+    if (labels[g]) s += `<text class="g1" x="${PAD / 2 + 26}" y="${top + CH / 2 - 8}">Born</text><text class="g2" x="${PAD / 2 + 26}" y="${top + CH / 2 + 20}">${labels[g]}</text>`;
   }
   for (const c of people) {
     if (!c.parents.length) continue;
@@ -277,7 +288,7 @@
   lines.innerHTML = s;
   world.style.width = WW + 'px'; world.style.height = WH + 'px';
   world.insertAdjacentHTML('beforeend', people.map(q => { const {x, y} = P.get(q.id);
-    return `<button class="card" data-id="${esc(q.id)}" style="left:${x - CW / 2}px;top:${y}px" aria-label="${esc(q.name)}, ${esc(yrs(q))}"><span class="ph"><img src="${esc(q.pics[0].src)}" alt="" draggable="false"></span><span class="nm">${esc(q.name)}</span><span class="yr">${esc(yrs(q))}</span></button>`; }).join(''));
+    return `<button class="card" data-id="${esc(q.id)}" style="left:${x - CW / 2}px;top:${y}px" aria-label="${esc(q.name + (yrs(q) ? ', ' + yrs(q) : ''))}"><span class="ph">${face(q)}</span><span class="nm">${esc(q.name)}</span><span class="yr">${esc(yrs(q))}</span></button>`; }).join(''));
   $('#meta').textContent = `${G} generations, ${people.length} people`;
   $('#names').innerHTML = people.map(q => `<option value="${esc(q.name)}"></option>`).join('');
 
@@ -393,6 +404,7 @@
   function sync() {
     const n = track.children.length;
     count.textContent = `Photo ${idx + 1} of ${n}`;
+    count.hidden = !track.querySelector('img');
     prev.disabled = idx <= 0; next.disabled = idx >= n - 1;
     [...dotsEl.children].forEach((d, i) => d.setAttribute('aria-current', i === idx ? 'true' : 'false'));
   }
@@ -414,12 +426,13 @@
     $('#pname').textContent = p.name;
     $('#pyrs').textContent = yrs(p);
     const note = $('#pnote'); note.textContent = p.note || ''; note.hidden = !p.note;
-    track.innerHTML = p.pics.map(ph => `<figure class="slide"><img src="${esc(ph.src)}" alt="${esc(ph.caption || p.name)}" draggable="false"><figcaption>${esc(ph.caption)}</figcaption></figure>`).join('');
+    track.innerHTML = p.pics.length ? p.pics.map(ph => `<figure class="slide"><img src="${esc(ph.src)}" alt="${esc(ph.caption || p.name)}" draggable="false"><figcaption>${esc(ph.caption)}</figcaption></figure>`).join('')
+      : `<figure class="slide"><div class="nophoto" style="background:${tone(p)}">${esc(initials(p))}</div><figcaption>No photos yet</figcaption></figure>`;
     dotsEl.innerHTML = p.pics.length > 1 ? p.pics.map((_, i) => `<button data-i="${i}" aria-label="Photo ${i + 1}"></button>`).join('') : '';
     track.scrollLeft = 0; idx = 0; sync();
     const sibs = people.filter(q => q !== p && q.parents.some(id => p.parents.includes(id)));
     const groups = [['Parents', p.parents.map(id => byId.get(id))], ['Partner', p.spouse ? [byId.get(p.spouse)] : []], ['Brothers and sisters', sibs], ['Children', p.kids.map(id => byId.get(id))]];
-    rel.innerHTML = groups.filter(g => g[1].length).map(([t, list]) => `<h3>${t}</h3><div class="chips">${list.map(q => `<button class="chip" data-id="${esc(q.id)}"><img src="${esc(q.pics[0].src)}" alt=""><span>${esc(q.name)}</span></button>`).join('')}</div>`).join('');
+    rel.innerHTML = groups.filter(g => g[1].length).map(([t, list]) => `<h3>${t}</h3><div class="chips">${list.map(q => `<button class="chip" data-id="${esc(q.id)}">${face(q)}<span>${esc(q.name)}</span></button>`).join('')}</div>`).join('');
   }
   const cardOf = id => world.querySelector(`.card[data-id="${CSS.escape(id)}"]`);
   function open(id) {
