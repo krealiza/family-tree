@@ -238,6 +238,8 @@
   const off = (u, q) => u.m.length < 2 ? 0 : (u.m[0] === q ? -.5 : .5) * (CW + CG);
   const X = q => { const u = unitOf.get(q.id); return u.x + off(u, q); };
   const pc = q => q.parents.length ? avg(q.parents.map(id => X(byId.get(id)))) : null;
+  // Someone who married in and sits apart from their partner's own pair (a second or third partner) stays beside that partner.
+  const mate = u => { if (u.m.some(q => q.parents.length)) return null; const v = u.m.filter(q => q.spouse && unitOf.get(q.spouse) !== u).map(q => X(byId.get(q.spouse))); return v.length ? avg(v) : null; };
   const sep = (a, b) => (a.w + b.w) / 2 + (a.f.some(k => b.f.includes(k)) ? GAP : FGAP);
   function resolve(us, want) {
     const n = us.length, a = [], b = [];
@@ -245,11 +247,11 @@
     for (let i = n - 1; i >= 0; i--) b[i] = i < n - 1 ? Math.min(want[i], b[i + 1] - sep(us[i], us[i + 1])) : want[i];
     us.forEach((u, i) => { u.x = (a[i] + b[i]) / 2; });
   }
-  const down = g => resolve(rows[g], rows[g].map(u => { const v = u.m.filter(q => q.parents.length).map(q => pc(q) - off(u, q)); return v.length ? avg(v) : u.x; }));
+  const down = g => resolve(rows[g], rows[g].map(u => { const v = u.m.filter(q => q.parents.length).map(q => pc(q) - off(u, q)); return v.length ? avg(v) : mate(u) ?? u.x; }));
   const up = g => resolve(rows[g], rows[g].map(u => { const k = [...new Set(u.m.flatMap(q => q.kids))]; return k.length ? avg(k.map(id => X(byId.get(id)))) : u.x; }));
 
   rows.forEach(row => { let run = 0; row.forEach(u => { u.x = run + u.w / 2; run += u.w + FGAP; }); });
-  const parX = u => { const v = u.m.filter(q => q.parents.length).map(pc); return v.length ? avg(v) : null; };
+  const parX = u => { const v = u.m.filter(q => q.parents.length).map(pc); return v.length ? avg(v) : mate(u); };
   const kidX = u => { const k = [...new Set(u.m.flatMap(q => q.kids))]; return k.length ? avg(k.map(id => X(byId.get(id)))) : null; };
   function order(row, keyOf) {
     row.forEach(u => { const k = keyOf(u); u.key = k == null ? u.x : k; u.by = Math.min(...u.m.map(q => q.born ?? 9999)); });
@@ -265,6 +267,20 @@
       row.forEach((v, j) => { if (j !== i && v.m.some(sib)) { if (j < i) L++; else R++; } });
       u.m = (R > L || (R === L && i < row.length / 2)) ? [inl, bl] : [bl, inl];
     });
+    // A second or third partner goes right beside the person they were with, on that person's side of their pair.
+    const mates = new Map();
+    for (const u of row) {
+      if (mate(u) == null) continue;
+      const q = u.m.find(q => q.spouse && unitOf.get(q.spouse) !== u), t = unitOf.get(q.spouse);
+      if (!row.includes(t)) continue;
+      if (!mates.has(t)) mates.set(t, {left: t.m.length > 1 && t.m[0].id === q.spouse, us: []});
+      mates.get(t).us.push(u);
+    }
+    for (const [t, {left, us}] of mates) {
+      us.forEach(u => { row.splice(row.indexOf(u), 1); u.key = t.key; });
+      const j = row.indexOf(t);
+      row.splice(left ? j : j + 1, 0, ...us);
+    }
     resolve(row, row.map(u => u.key));
   }
   for (let pass = 0; pass < 6; pass++) {
@@ -309,15 +325,17 @@
   $('#names').innerHTML = people.map(q => `<option value="${esc(q.name)}"></option>`).join('');
 
   /* ---------- zoom and move ---------- */
-  const KMIN = .15, KMAX = 3, M = 90;
+  const KMAX = 3, M = 90;
   const view = {x: 0, y: 0, k: 1};
   const panel = $('#panel'), pct = $('#pct'), hint = $('#hint');
   let sr = stage.getBoundingClientRect(), raf = 0, sel = null;
   const isOpen = () => panel.classList.contains('open');
   const visW = () => isOpen() && wideMQ.matches ? Math.max(200, sr.width - panel.offsetWidth) : sr.width;
   const visH = () => isOpen() && !wideMQ.matches ? clamp(innerHeight - panel.offsetHeight - sr.top, 100, sr.height) : sr.height;
+  // Smallest zoom: 15%, or less when a big tree needs it to fit whole on the screen.
+  const kmin = () => Math.min(.15, (visW() - 48) / WW, (visH() - 48) / WH);
   function apply() {
-    view.k = clamp(view.k, KMIN, KMAX);
+    view.k = clamp(view.k, kmin(), KMAX);
     view.x = clamp(view.x, M - WW * view.k, sr.width - M);
     view.y = clamp(view.y, M - WH * view.k, sr.height - M);
     world.style.transform = `translate(${view.x}px,${view.y}px) scale(${view.k})`;
@@ -326,10 +344,10 @@
     stage.style.backgroundPosition = `${view.x}px ${view.y}px`;
     pct.textContent = Math.round(view.k * 100) + '%';
   }
-  const zoomAt = (v, px, py, nk) => { nk = clamp(nk, KMIN, KMAX); return {k: nk, x: px - (px - v.x) * nk / v.k, y: py - (py - v.y) * nk / v.k}; };
+  const zoomAt = (v, px, py, nk) => { nk = clamp(nk, kmin(), KMAX); return {k: nk, x: px - (px - v.x) * nk / v.k, y: py - (py - v.y) * nk / v.k}; };
   function fitView(minK = 0) {
     const w = visW(), h = visH();
-    const k = clamp(Math.max(Math.min((w - 48) / WW, (h - 48) / WH), minK), KMIN, 1.25);
+    const k = clamp(Math.max(Math.min((w - 48) / WW, (h - 48) / WH), minK), kmin(), 1.25);
     return {k, x: (w - WW * k) / 2, y: WH * k + 32 > h ? 16 : (h - WH * k) / 2};
   }
   const stop = () => { cancelAnimationFrame(raf); raf = 0; };
@@ -376,7 +394,7 @@
       const [a1, b1] = [...pts.values()];
       const d0 = Math.hypot(a0.x - b0.x, a0.y - b0.y) || 1, d1 = Math.hypot(a1.x - b1.x, a1.y - b1.y) || 1;
       const m0x = (a0.x + b0.x) / 2 - sr.left, m0y = (a0.y + b0.y) / 2 - sr.top, m1x = (a1.x + b1.x) / 2 - sr.left, m1y = (a1.y + b1.y) / 2 - sr.top;
-      const nk = clamp(view.k * d1 / d0, KMIN, KMAX), wx = (m0x - view.x) / view.k, wy = (m0y - view.y) / view.k;
+      const nk = clamp(view.k * d1 / d0, kmin(), KMAX), wx = (m0x - view.x) / view.k, wy = (m0y - view.y) / view.k;
       view.k = nk; view.x = m1x - wx * nk; view.y = m1y - wy * nk; moved = true; apply();
     }
     p.x = e.clientX; p.y = e.clientY;
