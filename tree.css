@@ -19,6 +19,7 @@ button{font:inherit;color:inherit}
 header{position:relative;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 28px;padding:18px max(4vw,16px) 16px}
 h1{font:600 clamp(28px,4vw,46px)/1.05 Fraunces,Georgia,serif;margin:0;letter-spacing:-.01em}
 header p{margin:6px 0 0;color:var(--soft);font-size:15px}
+header p.sub{margin:4px 0 0;font:500 19px/1.2 Fraunces,Georgia,serif;color:var(--soft)}
 .search{display:flex;align-items:center;gap:8px;height:48px;padding:0 8px 0 16px;background:var(--card);border-radius:999px;box-shadow:0 1px 3px var(--sh);flex:0 1 320px;color:var(--soft)}
 .search:focus-within{outline:3px solid var(--acc)}
 .search.miss{outline:3px solid #d0543f}

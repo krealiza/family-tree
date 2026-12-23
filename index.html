@@ -34,6 +34,7 @@ a.tree svg{width:100%;height:auto;max-height:170px}
 .dot{fill:var(--stage);stroke:var(--line);stroke-width:3}
 .top{fill:var(--acc)}
 h2{font:600 30px/1.1 Fraunces,Georgia,serif;margin:0}
+.sub{margin:6px 0 0;font:500 19px/1.2 Fraunces,Georgia,serif;color:var(--soft)}
 .go{color:var(--soft);font-size:15px}
 a.tree:hover .go{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){a.tree{transition:none}}
@@ -51,12 +52,13 @@ a.tree:hover .go{color:var(--ink)}
 /* The trees on this page. To add one: copy a tree folder (for example
    "siloy"), rename the copy, edit its family.js, then add a line here. */
 const trees = [
-  {folder: 'gregorioana', name: 'GregorioAna'},
-  {folder: 'alfonesp', name: 'AlfonEsp'},
-  {folder: 'siloy', name: 'Siloy'},
+  {folder: 'gregorioana', name: 'Gregorio Realiza - Ana Sorronda'},
+  {folder: 'alfonesp', name: 'Alfonso Baje - Esperanza Dancalan', sub: 'AlfonEsp'},
+  {folder: 'siloy', name: 'Cirilo Realiza - Felicisima Baje', sub: 'Siloy'},
   {folder: 'aksr', name: 'AKSR', icon: 'ancestor'},
 ];
-/* icon: leave it out for the usual picture (a couple and their children);
+/* sub: a smaller line under the name (leave it out for none).
+   icon: leave it out for the usual picture (a couple and their children);
    'ancestor' draws one person with their parents and grandparents above. */
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -77,7 +79,7 @@ const ancestorArt = `<svg viewBox="0 0 300 150" aria-hidden="true">
 </svg>`;
 document.getElementById('list').innerHTML = trees.map(t => `<a class="tree" href="${esc(t.folder)}/${local ? 'index.html' : ''}">
   ${t.icon === 'ancestor' ? ancestorArt : art}
-  <h2>${esc(t.name)}</h2>
+  <div><h2>${esc(t.name)}</h2>${t.sub ? `<p class="sub">${esc(t.sub)}</p>` : ''}</div>
   <span class="go">Open the tree →</span>
 </a>`).join('');
 }

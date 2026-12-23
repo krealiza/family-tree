@@ -1,6 +1,7 @@
 /* ------------------------------------------------------------------
    THIS TREE'S FAMILY. Edit this file to change the tree.
    - title: the name shown at the top of the page
+   - subtitle: a smaller line under the title (leave it out for none)
    - people: one entry per person
        id: short unique name, used in links (#cirilo-estera-realiza)
        parents: ids of the parents
@@ -13,7 +14,8 @@
          The first photo is the one shown on the tree.
    ------------------------------------------------------------------ */
 window.FAMILY = {
-  title: 'Siloy',
+  title: 'Cirilo Realiza - Felicisima Baje',
+  subtitle: 'Siloy',
   people: [
     // Lolo Eloy and Lola Sima
     {id: 'cirilo-estera-realiza', name: 'Cirilo Estera Realiza', birthday: '07-04', spouse: 'felicisima-baje-realiza', note: 'Known as Lolo Eloy.', photos: [{src: 'photos/cirilo-estera-realiza-myheritage.jpg'}, {src: 'photos/cirilo-estera-realiza-myheritage-2.jpg'}]},

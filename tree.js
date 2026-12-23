@@ -8,6 +8,7 @@
   <div>
     <a class="back" href="../">All family trees</a>
     <h1 id="ttl"></h1>
+    <p class="sub" id="sub" hidden></p>
     <p><span id="meta"></span><span id="fnote"></span></p>
   </div>
   <label class="search">
@@ -51,6 +52,7 @@
   document.title = F.title ? F.title + ' family tree' : 'Family tree';
   document.querySelector('#ttl').textContent = F.title || 'Family tree';
   document.querySelector('#ttl2').textContent = F.title || 'Family tree';
+  if (F.subtitle) { const s = document.querySelector('#sub'); s.textContent = F.subtitle; s.hidden = false; }
   document.querySelector('#fnote').textContent = F.note ? ' · ' + F.note : '';
   if (location.protocol === 'file:') document.querySelector('.back').href = '../index.html';
   if (!people.length) {

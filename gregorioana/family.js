@@ -1,6 +1,7 @@
 /* ------------------------------------------------------------------
    THIS TREE'S FAMILY. Edit this file to change the tree.
    - title: the name shown at the top of the page
+   - subtitle: a smaller line under the title (leave it out for none)
    - people: one entry per person
        id: short unique name, used in links (#gregorio-realiza)
        parents: ids of the parents
@@ -13,7 +14,7 @@
          The first photo is the one shown on the tree.
    ------------------------------------------------------------------ */
 window.FAMILY = {
-  title: 'GregorioAna',
+  title: 'Gregorio Realiza - Ana Sorronda',
   people: [
     // Gregorio and Ana
     {id: 'gregorio-realiza', name: 'Gregorio Realiza', spouse: 'ana-sorronda-realiza'},

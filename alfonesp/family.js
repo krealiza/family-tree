@@ -1,6 +1,7 @@
 /* ------------------------------------------------------------------
    THIS TREE'S FAMILY. Edit this file to change the tree.
    - title: the name shown at the top of the page
+   - subtitle: a smaller line under the title (leave it out for none)
    - people: one entry per person
        id: short unique name, used in links (#alfonso-malacat-baje)
        parents: ids of the parents
@@ -13,7 +14,8 @@
          The first photo is the one shown on the tree.
    ------------------------------------------------------------------ */
 window.FAMILY = {
-  title: 'AlfonEsp',
+  title: 'Alfonso Baje - Esperanza Dancalan',
+  subtitle: 'AlfonEsp',
   people: [
     // Alfonso and Esperanza
     {id: 'alfonso-malacat-baje', name: 'Alfonso Malacat Baje', spouse: 'esperanza-dangcalan-baje'},
