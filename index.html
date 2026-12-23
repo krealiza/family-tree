@@ -77,11 +77,20 @@ const ancestorArt = `<svg viewBox="0 0 300 150" aria-hidden="true">
   <circle class="dot" cx="80" cy="74" r="15"/><circle class="dot" cx="220" cy="74" r="15"/>
   <circle class="top" cx="150" cy="122" r="17"/>
 </svg>`;
+const calendarArt = `<svg viewBox="0 0 300 150" aria-hidden="true">
+  <rect class="ln" x="76" y="28" width="148" height="112" rx="16"/>
+  <path class="ln" d="M76,60H224M112,18V38M188,18V38"/>
+  <circle class="dot" cx="93" cy="80" r="4"/><circle class="dot" cx="112" cy="80" r="4"/><circle class="dot" cx="131" cy="80" r="4"/><circle class="dot" cx="150" cy="80" r="4"/><circle class="top" cx="169" cy="80" r="7"/><circle class="dot" cx="188" cy="80" r="4"/><circle class="dot" cx="207" cy="80" r="4"/><circle class="dot" cx="93" cy="99" r="4"/><circle class="top" cx="112" cy="99" r="7"/><circle class="dot" cx="131" cy="99" r="4"/><circle class="dot" cx="150" cy="99" r="4"/><circle class="dot" cx="169" cy="99" r="4"/><circle class="dot" cx="188" cy="99" r="4"/><circle class="dot" cx="207" cy="99" r="4"/><circle class="dot" cx="93" cy="118" r="4"/><circle class="dot" cx="112" cy="118" r="4"/><circle class="dot" cx="131" cy="118" r="4"/><circle class="dot" cx="150" cy="118" r="4"/><circle class="dot" cx="169" cy="118" r="4"/><circle class="top" cx="188" cy="118" r="7"/><circle class="dot" cx="207" cy="118" r="4"/>
+</svg>`;
 document.getElementById('list').innerHTML = trees.map(t => `<a class="tree" href="${esc(t.folder)}/${local ? 'index.html' : ''}">
   ${t.icon === 'ancestor' ? ancestorArt : art}
   <div><h2>${esc(t.name)}</h2>${t.sub ? `<p class="sub">${esc(t.sub)}</p>` : ''}</div>
   <span class="go">Open the tree →</span>
-</a>`).join('');
+</a>`).join('') + `<a class="tree" href="calendar/${local ? 'index.html' : ''}">
+  ${calendarArt}
+  <div><h2>Birthdays</h2><p class="sub">Everyone's birthday, month by month</p></div>
+  <span class="go">Open the calendar →</span>
+</a>`;
 }
 </script>
 </body>

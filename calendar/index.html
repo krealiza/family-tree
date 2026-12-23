@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Family birthdays</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#d6e2d2,#0f1813);
+  --stage:light-dark(#e7eee3,#141f19);
+  --dot:light-dark(#c4d3c0,#23342a);
+  --card:light-dark(#fffdf8,#1d2922);
+  --ink:light-dark(#17221b,#e7efe8);
+  --soft:light-dark(#4d6055,#a3b6a9);
+  --line:light-dark(#7d9886,#58765f);
+  --acc:light-dark(#e09800,#f4b630);
+  --accink:light-dark(#3a2a00,#1d1500);
+  --tint:light-dark(#f6ead0,#2c2a1c);
+  --sh:light-dark(rgba(23,40,28,.16),rgba(0,0,0,.5))}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--stage);background-image:radial-gradient(circle,var(--dot) 1.4px,transparent 1.7px);background-size:26px 26px;color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif}
+header{background:var(--bg);padding:clamp(22px,4vw,44px) 0 clamp(22px,3vw,32px)}
+.back{display:inline-block;margin-bottom:8px;color:var(--soft);font-size:15px;text-decoration:none}
+.back::before{content:"← "}
+.back:hover{color:var(--ink);text-decoration:underline}
+h1{font:600 clamp(34px,5vw,52px)/1.05 Fraunces,Georgia,serif;margin:0;letter-spacing:-.01em}
+header p{margin:10px 0 0;color:var(--soft);font-size:17px}
+a:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+
+/* coming up */
+.next{margin:clamp(20px,3vw,32px) auto 0}
+.next h2,.month h2{font:600 24px/1.15 Fraunces,Georgia,serif;margin:0}
+.next ol{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px}
+.next li{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;background:var(--card);border-radius:18px;box-shadow:0 1px 2px var(--sh),0 6px 16px var(--sh)}
+.next li.today{background:var(--tint);box-shadow:inset 0 0 0 2px var(--acc),0 6px 16px var(--sh)}
+.when{flex:none;width:54px;text-align:center;border-radius:12px;background:var(--stage);padding:6px 0 7px;line-height:1.05}
+.when b{display:block;font:600 24px/1 Fraunces,Georgia,serif}
+.when span{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--soft)}
+.today .when{background:var(--acc);color:var(--accink)}
+.today .when span{color:var(--accink)}
+.next .in{display:block;font-size:13px;font-weight:600;color:var(--soft);margin-bottom:2px}
+.today .in{color:var(--ink)}
+
+/* months */
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:20px;padding-top:clamp(22px,3vw,34px);padding-bottom:64px}
+.month{padding:20px 20px 18px;background:var(--card);border-radius:22px;box-shadow:0 1px 2px var(--sh),0 8px 22px var(--sh);scroll-margin-top:16px}
+.month.now{box-shadow:inset 0 0 0 2px var(--acc),0 8px 22px var(--sh)}
+.month h2{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.month h2 small{font:500 14px Figtree,system-ui,sans-serif;color:var(--soft)}
+.month h2 .yr{font-weight:500;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin:14px 0 12px;font-size:13px;text-align:center}
+.grid .wd{color:var(--soft);font-weight:600;font-size:11px;padding-bottom:2px}
+.grid .d{display:grid;place-items:center;aspect-ratio:1;border-radius:50%;color:var(--soft);text-decoration:none}
+.grid a.d{background:var(--acc);color:var(--accink);font-weight:600}
+.grid a.d:hover{filter:brightness(1.08)}
+.grid .d.today{box-shadow:0 0 0 2px var(--ink);color:var(--ink);font-weight:600}
+.grid a.d.today{color:var(--accink)}
+.list{list-style:none;margin:0;padding:0;border-top:1px solid color-mix(in srgb,var(--line) 40%,transparent)}
+.list li{display:flex;gap:12px;padding:9px 6px;border-bottom:1px solid color-mix(in srgb,var(--line) 25%,transparent);border-radius:10px;scroll-margin-top:16px}
+.list li:last-child{border-bottom:0}
+.list li:target{background:var(--tint)}
+.list .day{flex:none;width:28px;font:600 18px/1.35 Fraunces,Georgia,serif;text-align:right}
+.who{display:flex;flex-direction:column;gap:3px}
+.person{line-height:1.3}
+.person a{color:inherit;text-decoration-color:var(--line);text-underline-offset:3px}
+.person a:hover{text-decoration-color:var(--ink)}
+.known{color:var(--soft)}
+.heaven{display:inline-block;margin-left:6px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:600;color:var(--soft);background:var(--stage);vertical-align:1px}
+.empty{color:var(--soft);font-size:14px;margin:0}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="back" href="../">All family trees</a>
+    <h1>Birthdays</h1>
+    <p id="meta"></p>
+  </div>
+</header>
+<section class="next wrap" aria-labelledby="next-h">
+  <h2 id="next-h">Coming up</h2>
+  <ol id="next"></ol>
+</section>
+<main class="wrap" id="months"></main>
+
+<script src="birthdays.js?v=1"></script>
+<script>
+{
+const B = Array.isArray(window.BIRTHDAYS) ? window.BIRTHDAYS : [];
+const local = location.protocol === 'file:';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const now = new Date();
+const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+const pad = n => String(n).padStart(2, '0');
+const todayKey = `${pad(today.getMonth() + 1)}-${pad(today.getDate())}`;
+
+// one line per person: their name (a link to their tree card when they are on a tree),
+// what the family calls them, and "in heaven"
+const person = b => {
+  const name = b.tree && b.id ? `<a href="../${esc(b.tree)}/${local ? 'index.html' : ''}#${esc(b.id)}">${esc(b.name)}</a>` : esc(b.name);
+  return `<div class="person">${name}${b.known ? ` <span class="known">· ${esc(b.known)}</span>` : ''}${b.heaven ? '<span class="heaven">in heaven</span>' : ''}</div>`;
+};
+const byDay = new Map();
+for (const b of B) { if (!/^\d\d-\d\d$/.test(b.day)) continue; if (!byDay.has(b.day)) byDay.set(b.day, []); byDay.get(b.day).push(b); }
+
+document.querySelector('#meta').textContent = `${B.length} birthdays from the family chat · day and month only`;
+
+// coming up: the next six days that have birthdays, counting from today
+const daysUntil = key => {
+  const [m, d] = key.split('-').map(Number);
+  const y = today.getFullYear();
+  let t = new Date(y, m - 1, d);
+  if (t < today) t = new Date(y + 1, m - 1, d);
+  return Math.round((t - today) / 864e5);
+};
+const upcoming = [...byDay.keys()].map(k => [k, daysUntil(k)]).sort((a, b) => a[1] - b[1]).slice(0, 6);
+document.querySelector('#next').innerHTML = upcoming.map(([k, n]) => {
+  const [m, d] = k.split('-').map(Number);
+  const inText = n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : `In ${n} days`;
+  return `<li class="${n === 0 ? 'today' : ''}"><a class="when" href="#d-${k}" style="color:inherit;text-decoration:none"><b>${d}</b><span>${MONTHS[m - 1].slice(0, 3)}</span></a>
+    <div><span class="in">${inText}</span><div class="who">${byDay.get(k).map(person).join('')}</div></div></li>`;
+}).join('');
+
+// the next twelve months, starting with this one: a small calendar with the birthday days marked, then the names
+document.querySelector('#months').innerHTML = Array.from({length: 12}, (_, n) => {
+  const i = (today.getMonth() + n) % 12, year = today.getFullYear() + Math.floor((today.getMonth() + n) / 12);
+  const name = MONTHS[i], mm = pad(i + 1);
+  const days = new Date(year, i + 1, 0).getDate();
+  const first = new Date(year, i, 1).getDay();
+  const keys = [...byDay.keys()].filter(k => k.startsWith(mm + '-')).sort();
+  const count = keys.reduce((n, k) => n + byDay.get(k).length, 0);
+  let cells = ['S', 'M', 'T', 'W', 'T', 'F', 'S'].map(w => `<span class="wd">${w}</span>`).join('') + '<span></span>'.repeat(first);
+  for (let d = 1; d <= days; d++) {
+    const k = `${mm}-${pad(d)}`, t = k === todayKey && n === 0 ? ' today' : '';
+    cells += byDay.has(k)
+      ? `<a class="d${t}" href="#d-${k}" title="${esc(byDay.get(k).map(b => b.name).join(', '))}">${d}</a>`
+      : `<span class="d${t}">${d}</span>`;
+  }
+  const list = keys.length
+    ? `<ol class="list">${keys.map(k => `<li id="d-${k}"><span class="day">${Number(k.slice(3))}</span><div class="who">${byDay.get(k).map(person).join('')}</div></li>`).join('')}</ol>`
+    : '<p class="empty">No birthdays this month.</p>';
+  return `<section class="month${n === 0 ? ' now' : ''}" id="m-${mm}" aria-labelledby="m-${mm}-h">
+    <h2 id="m-${mm}-h"><span>${name} <span class="yr">${year}</span></span> <small>${count ? `${count} birthday${count > 1 ? 's' : ''}` : ''}</small></h2>
+    <div class="grid" aria-hidden="true">${cells}</div>${list}</section>`;
+}).join('');
+}
+</script>
+</body>
+</html>
