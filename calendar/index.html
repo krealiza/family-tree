@@ -31,10 +31,10 @@ header{background:var(--bg);padding:clamp(22px,4vw,44px) 0 clamp(22px,3vw,32px)}
 h1{font:600 clamp(34px,5vw,52px)/1.05 Fraunces,Georgia,serif;margin:0;letter-spacing:-.01em}
 header p{margin:10px 0 0;color:var(--soft);font-size:17px}
 a:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:4px}
-.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:max(5vw,16px)}
 
 /* coming up */
-.next{margin:clamp(20px,3vw,32px) auto 0}
+.next{padding-top:clamp(28px,4vw,44px)}
 .next h2,.month h2{font:600 24px/1.15 Fraunces,Georgia,serif;margin:0}
 .next ol{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px}
 .next li{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;background:var(--card);border-radius:18px;box-shadow:0 1px 2px var(--sh),0 6px 16px var(--sh)}
@@ -48,7 +48,7 @@ a:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:4p
 .today .in{color:var(--ink)}
 
 /* months */
-main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:20px;padding-top:clamp(22px,3vw,34px);padding-bottom:64px}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:20px;padding-top:clamp(36px,5vw,56px);padding-bottom:64px}
 .month{padding:20px 20px 18px;background:var(--card);border-radius:22px;box-shadow:0 1px 2px var(--sh),0 8px 22px var(--sh);scroll-margin-top:16px}
 .month.now{box-shadow:inset 0 0 0 2px var(--acc),0 8px 22px var(--sh)}
 .month h2{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
@@ -68,8 +68,6 @@ main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),
 .list .day{flex:none;width:28px;font:600 18px/1.35 Fraunces,Georgia,serif;text-align:right}
 .who{display:flex;flex-direction:column;gap:3px}
 .person{line-height:1.3}
-.person a{color:inherit;text-decoration-color:var(--line);text-underline-offset:3px}
-.person a:hover{text-decoration-color:var(--ink)}
 .known{color:var(--soft)}
 .heaven{display:inline-block;margin-left:6px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:600;color:var(--soft);background:var(--stage);vertical-align:1px}
 .empty{color:var(--soft);font-size:14px;margin:0}
@@ -81,7 +79,6 @@ main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),
   <div class="wrap">
     <a class="back" href="../">All family trees</a>
     <h1>Birthdays</h1>
-    <p id="meta"></p>
   </div>
 </header>
 <section class="next wrap" aria-labelledby="next-h">
@@ -90,11 +87,10 @@ main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),
 </section>
 <main class="wrap" id="months"></main>
 
-<script src="birthdays.js?v=1"></script>
+<script src="birthdays.js?v=2"></script>
 <script>
 {
 const B = Array.isArray(window.BIRTHDAYS) ? window.BIRTHDAYS : [];
-const local = location.protocol === 'file:';
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const now = new Date();
@@ -102,16 +98,13 @@ const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
 const pad = n => String(n).padStart(2, '0');
 const todayKey = `${pad(today.getMonth() + 1)}-${pad(today.getDate())}`;
 
-// one line per person: their name (a link to their tree card when they are on a tree),
-// what the family calls them, and "in heaven"
+// one line per person: their name, what the family calls them, and "in heaven"
 const person = b => {
-  const name = b.tree && b.id ? `<a href="../${esc(b.tree)}/${local ? 'index.html' : ''}#${esc(b.id)}">${esc(b.name)}</a>` : esc(b.name);
-  return `<div class="person">${name}${b.known ? ` <span class="known">· ${esc(b.known)}</span>` : ''}${b.heaven ? '<span class="heaven">in heaven</span>' : ''}</div>`;
+  return `<div class="person">${esc(b.name)}${b.known ? ` <span class="known">· ${esc(b.known)}</span>` : ''}${b.heaven ? '<span class="heaven">in heaven</span>' : ''}</div>`;
 };
 const byDay = new Map();
 for (const b of B) { if (!/^\d\d-\d\d$/.test(b.day)) continue; if (!byDay.has(b.day)) byDay.set(b.day, []); byDay.get(b.day).push(b); }
 
-document.querySelector('#meta').textContent = `${B.length} birthdays from the family chat · day and month only`;
 
 // coming up: the next six days that have birthdays, counting from today
 const daysUntil = key => {
