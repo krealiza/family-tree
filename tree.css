@@ -39,7 +39,7 @@ header p{margin:6px 0 0;color:var(--soft);font-size:15px}
 .card:hover{transform:translateY(-3px)}
 .card:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
 .ph{width:104px;height:104px;border-radius:50%;overflow:hidden;flex:none;box-shadow:0 0 0 4px var(--card),0 0 0 7px var(--line)}
-.ph img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block;pointer-events:none;-webkit-user-drag:none}
 .card.on{transform:translateY(-3px)}
 .card.on .ph{box-shadow:0 0 0 4px var(--card),0 0 0 10px var(--acc)}
 .nm{margin-top:16px;font:600 18px/1.15 Fraunces,Georgia,serif;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -64,7 +64,7 @@ body.has-panel .hint{opacity:0}
 #track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;border-radius:16px}
 #track::-webkit-scrollbar{display:none}
 .slide{flex:0 0 100%;scroll-snap-align:center;margin:0}
-.slide img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;background:var(--stage);-webkit-user-drag:none}
+.slide img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;border-radius:16px;background:var(--stage);-webkit-user-drag:none}
 .slide figcaption{padding:10px 2px 0;font-size:15px;color:var(--soft)}
 .over{position:absolute;left:0;right:0;top:0;aspect-ratio:4/3;display:flex;align-items:center;justify-content:space-between;padding:0 10px;pointer-events:none}
 .over .nav{pointer-events:auto;border-radius:50%;background:color-mix(in srgb,var(--card) 90%,transparent);box-shadow:0 2px 8px var(--sh)}
