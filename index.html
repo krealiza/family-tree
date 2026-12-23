@@ -54,8 +54,10 @@ const trees = [
   {folder: 'gregorioana', name: 'Gregorioana'},
   {folder: 'alfonesp', name: 'Alfones'},
   {folder: 'siloy', name: 'Siloy'},
-  {folder: 'aksr', name: 'AKSR'},
+  {folder: 'aksr', name: 'AKSR', icon: 'ancestor'},
 ];
+/* icon: leave it out for the usual picture (a couple and their children);
+   'ancestor' draws one person with their parents and grandparents above. */
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const local = location.protocol === 'file:';
@@ -66,8 +68,15 @@ const art = `<svg viewBox="0 0 300 150" aria-hidden="true">
   <circle class="dot" cx="150" cy="30" r="6"/>
   <circle class="dot" cx="70" cy="122" r="17"/><circle class="dot" cx="150" cy="122" r="17"/><circle class="dot" cx="230" cy="122" r="17"/>
 </svg>`;
+const ancestorArt = `<svg viewBox="0 0 300 150" aria-hidden="true">
+  <path class="ln" d="M150,122V106C150,96 80,96 80,86V74M150,106C150,96 220,96 220,86V74"/>
+  <path class="ln" d="M80,74V58C80,50 45,50 45,42V26M80,58C80,50 115,50 115,42V26M220,74V58C220,50 185,50 185,42V26M220,58C220,50 255,50 255,42V26"/>
+  <circle class="dot" cx="45" cy="26" r="13"/><circle class="dot" cx="115" cy="26" r="13"/><circle class="dot" cx="185" cy="26" r="13"/><circle class="dot" cx="255" cy="26" r="13"/>
+  <circle class="dot" cx="80" cy="74" r="15"/><circle class="dot" cx="220" cy="74" r="15"/>
+  <circle class="top" cx="150" cy="122" r="17"/>
+</svg>`;
 document.getElementById('list').innerHTML = trees.map(t => `<a class="tree" href="${esc(t.folder)}/${local ? 'index.html' : ''}">
-  ${art}
+  ${t.icon === 'ancestor' ? ancestorArt : art}
   <h2>${esc(t.name)}</h2>
   <span class="go">Open the tree →</span>
 </a>`).join('');
