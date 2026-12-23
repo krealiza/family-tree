@@ -62,7 +62,16 @@
   const avg = a => a.reduce((s, v) => s + v, 0) / a.length;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const wideMQ = matchMedia('(min-width: 761px)');
-  const yrs = p => p.born != null && p.died != null ? `${p.born} – ${p.died}` : p.born != null ? `Born ${p.born}` : p.died != null ? `Died ${p.died}` : '';
+  // birthday: 'MM-DD' (no year), shown as "July 4" ("Jul 4" on the small cards); joined with the years when known too.
+  const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const bday = (p, short) => { const m = /^(\d{2})-(\d{2})$/.exec(p.birthday || ''); const mo = m && MONTHS[+m[1] - 1]; return mo ? `${short ? mo.slice(0, 3) : mo} ${+m[2]}` : ''; };
+  const yrs = (p, short) => {
+    const b = bday(p, short);
+    if (p.born != null && p.died != null) return `${b ? b + ', ' : ''}${p.born} – ${p.died}`;
+    if (p.born != null) return `Born ${b ? b + ', ' : ''}${p.born}`;
+    if (p.died != null) return b ? `Birthday ${b} · Died ${p.died}` : `Died ${p.died}`;
+    return b ? `Birthday ${b}` : '';
+  };
 
   /* ---------- family links ---------- */
   const byId = new Map(people.map(p => [p.id, p]));
@@ -288,7 +297,7 @@
   lines.innerHTML = s;
   world.style.width = WW + 'px'; world.style.height = WH + 'px';
   world.insertAdjacentHTML('beforeend', people.map(q => { const {x, y} = P.get(q.id);
-    return `<button class="card" data-id="${esc(q.id)}" style="left:${x - CW / 2}px;top:${y}px" aria-label="${esc(q.name + (yrs(q) ? ', ' + yrs(q) : ''))}"><span class="ph">${face(q)}</span><span class="nm">${esc(q.name)}</span><span class="yr">${esc(yrs(q))}</span></button>`; }).join(''));
+    return `<button class="card" data-id="${esc(q.id)}" style="left:${x - CW / 2}px;top:${y}px" aria-label="${esc(q.name + (yrs(q) ? ', ' + yrs(q) : ''))}"><span class="ph">${face(q)}</span><span class="nm">${esc(q.name)}</span><span class="yr">${esc(yrs(q, true))}</span></button>`; }).join(''));
   $('#meta').textContent = `${G} generations, ${people.length} people`;
   $('#names').innerHTML = people.map(q => `<option value="${esc(q.name)}"></option>`).join('');
 
