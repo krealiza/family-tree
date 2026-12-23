@@ -38,7 +38,7 @@ window.FAMILY = {
     {id: 'francis-patrick-mar-realiza', name: 'Francis Patrick Mar Realiza', birthday: '07-22', parents: ['nerio-realiza', 'arlene-mar-realiza']},
     {id: 'feliche-mae-mar-realiza', name: 'Feliche Mae Mar Realiza', birthday: '04-11', parents: ['nerio-realiza', 'arlene-mar-realiza']},
     {id: 'erech-realiza-esmade', name: 'Erech Realiza Esmade', birthday: '02-16', parents: ['cariza-realiza-esmade'], spouse: 'milagros-solamillo-banagua-esmade'},
-    {id: 'milagros-solamillo-banagua-esmade', name: 'Milagros Solamillo Banagua-Esmade'},
+    {id: 'milagros-solamillo-banagua-esmade', name: 'Milagros Solamillo Banagua Esmade'},
     {id: 'whelster-realiza-esmade', name: 'Whelster Realiza Esmade', birthday: '06-28', parents: ['cariza-realiza-esmade']},
     {id: 'james-erwin-elumba', name: 'James Erwin R. Elumba', birthday: '09-24', parents: ['gemma-realiza-elumba', 'sherwin-elumba'], spouse: 'christine-jackie-taala-elumba'},
     {id: 'christine-jackie-taala-elumba', name: 'Christine Jackie Taala Elumba', birthday: '02-23'},
