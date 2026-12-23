@@ -97,7 +97,9 @@
   }
   const pick = (r, a) => a[Math.floor(r() * a.length)];
   const mix = (a, b, t) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - t) + parseInt(b.slice(i, i + 2), 16) * t).toString(16).padStart(2, '0')).join('');
-  const look = q => q.look ||= (r => ({skin: pick(r, ['#f1c7a5', '#e0ac85', '#c68863', '#8d5a3b']), hair: pick(r, ['#2a211c', '#5a3d28', '#a8692f']), style: pick(r, ['short', 'long', 'bun', 'curly']), shirt: pick(r, ['#2e6db4', '#c2475e', '#2c7a7b', '#7c5d8c'])}))(rng(q.id));
+  // A person's drawn look. family.js can set it (look: {skin, hair, style: short|long|bun|curly, shirt, glasses});
+  // otherwise it is picked from the id, with hair styles that suit anyone.
+  const look = q => q.look ||= (r => ({skin: pick(r, ['#e3b08a', '#d39b74', '#c68863']), hair: pick(r, ['#1e1916', '#2a211c', '#3d2b20']), style: pick(r, ['short', 'curly']), shirt: pick(r, ['#2e6db4', '#c2475e', '#2c7a7b', '#7c5d8c', '#9a6b2f', '#4f7a3a'])}))(rng(q.id));
   const lin = (id, a, b) => `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>`;
   const sky = (a, b) => lin('sk', a, b) + '<rect width="400" height="300" fill="url(#sk)"/>';
   const dots = (r, n, cols, rmax) => { let s = ''; for (let i = 0; i < n; i++) s += `<circle cx="${(r() * 400).toFixed(0)}" cy="${(r() * 300).toFixed(0)}" r="${(1.2 + r() * rmax).toFixed(1)}" fill="${pick(r, cols)}"/>`; return s; };
@@ -200,11 +202,10 @@
   }
   const uri = svg => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
   for (const p of people) p.pics = (p.photos || []).map(ph => ({src: ph.src || uri(draw(p, ph)), caption: ph.caption || ''}));
-  const words = p => String(p.name).trim().split(/\s+/);
-  const initials = p => { const w = words(p); return ((w[0] || '?')[0] + (w.length > 1 ? w[w.length - 1][0] : '')).toUpperCase(); };
-  const TONES = ['#3f7d6e', '#8a5a44', '#5b6aa0', '#9a6b2f', '#7c5d8c', '#4f7a3a', '#a0525a', '#3d6f8f'];
-  const tone = p => { let h = 0; for (const c of words(p).pop().toLowerCase()) h = (h * 31 + c.charCodeAt(0)) >>> 0; return TONES[h % TONES.length]; };
-  const face = p => p.pics.length ? `<img src="${esc(p.pics[0].src)}" alt="" draggable="false">` : `<span class="ini" style="background:${tone(p)}">${esc(initials(p))}</span>`;
+  // No photo: a drawn portrait. Age comes from the birth year, or else from the generation (grey hair at the top).
+  const ageOf = q => q.born != null ? (q.died ?? new Date().getFullYear()) - q.born : 8 + 27 * (G - 1 - gen.get(q.id));
+  const avatar = q => q.avatar ||= uri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">${SC.portrait.back(rng(q.id + '/avatar'))}${figure(200, 300, ageOf(q) < 12 ? 1.17 : 1.3, q, ageOf(q), {})}</svg>`);
+  const face = p => `<img src="${esc(p.pics.length ? p.pics[0].src : avatar(p))}" alt="" draggable="false">`;
 
   /* ---------- tree layout ---------- */
   const CW = 160, CH = 204, CG = 40, GAP = 36, FGAP = 90, ROW = 300, PY = 64, PAD = 64;
@@ -434,7 +435,7 @@
   function sync() {
     const n = track.children.length;
     count.textContent = `Photo ${idx + 1} of ${n}`;
-    count.hidden = !track.querySelector('img');
+    count.hidden = !track.querySelector('img:not(.avatar)');
     prev.disabled = idx <= 0; next.disabled = idx >= n - 1;
     [...dotsEl.children].forEach((d, i) => d.setAttribute('aria-current', i === idx ? 'true' : 'false'));
   }
@@ -457,7 +458,7 @@
     $('#pyrs').textContent = yrs(p);
     const note = $('#pnote'); note.textContent = p.note || ''; note.hidden = !p.note;
     track.innerHTML = p.pics.length ? p.pics.map(ph => `<figure class="slide"><img src="${esc(ph.src)}" alt="${esc(ph.caption || p.name)}" draggable="false"><figcaption>${esc(ph.caption)}</figcaption></figure>`).join('')
-      : `<figure class="slide"><div class="nophoto" style="background:${tone(p)}">${esc(initials(p))}</div><figcaption>No photos yet</figcaption></figure>`;
+      : `<figure class="slide"><img class="avatar" src="${esc(avatar(p))}" alt="" draggable="false"><figcaption>No photos yet</figcaption></figure>`;
     dotsEl.innerHTML = p.pics.length > 1 ? p.pics.map((_, i) => `<button data-i="${i}" aria-label="Photo ${i + 1}"></button>`).join('') : '';
     track.scrollLeft = 0; idx = 0; sync();
     const sibs = people.filter(q => q !== p && q.parents.some(id => p.parents.includes(id)));
