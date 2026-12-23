@@ -13,7 +13,7 @@
    The sample photos below are drawn by the page (scene, year, with).
    ------------------------------------------------------------------ */
 window.FAMILY = {
-  title: 'Alfones',
+  title: 'AlfonEsp',
   note: 'Sample family: replace with your own names and photos.',
   people: [
     {id:'arturo-reyes', name:'Arturo Reyes', born:1921, died:1998, spouse:'lucia-reyes',
