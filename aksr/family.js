@@ -38,7 +38,7 @@ window.FAMILY = {
     {id: 'pineda-navarro-carabuena', name: 'Piñeda Navarro Carabuena', parents: ['clemente-echavez-navarro', 'flores-sarsoza-navarro']},
     {id: 'galing-suma', name: 'Galing Suma', spouse: 'kapin-dawal-suma'},
     {id: 'kapin-dawal-suma', name: 'Kapin Dawal Suma'},
-    {id: 'datu-tangkilan-andus', name: 'Datu Tangkilan Andus', spouse: 'klet-bacang-andus'},
+    {id: 'datu-tangkilan-andus', name: 'Tangkilan Conce Andus', spouse: 'klet-bacang-andus'},
     {id: 'klet-bacang-andus', name: 'Klet Bacang Andus'},
 
     // Great-great-grandparents
