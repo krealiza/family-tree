@@ -25,6 +25,12 @@ window.FAMILY = {
     {id: 'felicisima-baje-realiza', name: 'Felicisima Baje Realiza', birthday: '08-06', parents: ['alfonso-malacat-baje', 'esperanza-dangcalan-baje'], spouse: 'cirilo-estera-realiza', note: 'Known as Lola Sima.', photos: [{src: 'photos/felicisima-baje-realiza-myheritage.jpg'}]},
     {id: 'cirilo-estera-realiza', name: 'Cirilo Estera Realiza', birthday: '07-04', note: 'Known as Lolo Eloy.', photos: [{src: 'photos/cirilo-estera-realiza-myheritage.jpg'}, {src: 'photos/cirilo-estera-realiza-myheritage-2.jpg'}]},
 
+    // Their daughters Caridad and Desamparados, and their husbands
+    {id: 'caridad-baje-acoymo', name: 'Caridad Baje Acoymo', parents: ['alfonso-malacat-baje', 'esperanza-dangcalan-baje'], spouse: 'lorenzo-quizo-acoymo'},
+    {id: 'lorenzo-quizo-acoymo', name: 'Lorenzo Quizo Acoymo'},
+    {id: 'desamparados-baje-gahum', name: 'Desamparados Baje Gahum', parents: ['alfonso-malacat-baje', 'esperanza-dangcalan-baje'], spouse: 'tiburcio-gahum'},
+    {id: 'tiburcio-gahum', name: 'Tiburcio Gahum'},
+
     // Grandchildren, and the people they married
     {id: 'cel-realiza', name: 'Cel Realiza', birthday: '07-28', parents: ['cirilo-estera-realiza', 'felicisima-baje-realiza'], spouse: 'melchora-carabuena-realiza', photos: [{src: 'photos/cel-realiza-myheritage.jpg'}]},
     {id: 'melchora-carabuena-realiza', name: 'Melchora Carabuena Realiza', birthday: '01-06', photos: [{src: 'photos/melchora-carabuena-realiza-myheritage.jpg'}, {src: 'photos/melchora-carabuena-realiza-myheritage-2.jpg'}]},
