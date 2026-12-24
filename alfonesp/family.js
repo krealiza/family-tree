@@ -27,7 +27,7 @@ window.FAMILY = {
 
     // Their daughters Caridad and Desamparados, and their husbands
     {id: 'caridad-baje-acoymo', name: 'Caridad Baje Acoymo', birthday: '03-06', parents: ['alfonso-malacat-baje', 'esperanza-dangcalan-baje'], spouse: 'lorenzo-quizo-acoymo', note: 'Known as Lola Yaya Carid.'},
-    {id: 'lorenzo-quizo-acoymo', name: 'Lorenzo Quizo Acoymo', birthday: '08-10', note: 'Known as Lolo Insoy (Tatay Insoy).'},
+    {id: 'lorenzo-quizo-acoymo', name: 'Lorenzo Quizo Acoymo', birthday: '08-10', note: 'Known as Lolo Insoy (Tatay Insoy) and Lolo Byo.'},
     {id: 'desamparados-baje-gahum', name: 'Desamparados Baje Gahum', parents: ['alfonso-malacat-baje', 'esperanza-dangcalan-baje'], spouse: 'tiburcio-gahum', note: 'Known as Lola Ados.'},
     {id: 'tiburcio-gahum', name: 'Tiburcio Gahum', note: 'Known as Lolo Bo.'},
 
