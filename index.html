@@ -25,7 +25,7 @@ body{background:var(--stage);background-image:radial-gradient(circle,var(--dot) 
 header{background:var(--bg);padding:clamp(28px,5vw,56px) max(5vw,16px) clamp(22px,3vw,32px)}
 h1{font:600 clamp(34px,5vw,52px)/1.05 Fraunces,Georgia,serif;margin:0;letter-spacing:-.01em}
 header p{margin:10px 0 0;color:var(--soft);font-size:17px}
-main{max-width:1240px;margin:0 auto;padding:clamp(24px,4vw,48px) max(5vw,16px) 64px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}
+main{max-width:1240px;margin:0 auto;padding:clamp(24px,4vw,48px) max(5vw,16px) 20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}
 a.tree{display:flex;flex-direction:column;gap:14px;padding:22px 24px 24px;background:var(--card);border-radius:22px;box-shadow:0 1px 2px var(--sh),0 8px 22px var(--sh);color:inherit;text-decoration:none;transition:transform .2s}
 a.tree:hover{transform:translateY(-3px)}
 a.tree:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
@@ -37,6 +37,25 @@ h2{font:600 30px/1.1 Fraunces,Georgia,serif;margin:0}
 .sub{margin:6px 0 0;font:500 19px/1.2 Fraunces,Georgia,serif;color:var(--soft)}
 .go{color:var(--soft);font-size:15px}
 a.tree:hover .go{color:var(--ink)}
+/* new data or corrections */
+.notes{max-width:1240px;margin:0 auto;padding:clamp(16px,2vw,28px) max(5vw,16px) 64px}
+.notes-card{display:grid;gap:22px 40px;padding:26px 28px 28px;background:var(--card);border-radius:22px;box-shadow:0 1px 2px var(--sh),0 8px 22px var(--sh)}
+@media (min-width:820px){.notes-card{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}}
+.notes p{margin:8px 0 0;color:var(--soft)}
+.notes ul{margin:12px 0 0;padding-left:20px;color:var(--soft)}
+.notes li{margin:5px 0}
+.notes li b{color:var(--ink);font-weight:600}
+.notes form{display:flex;flex-direction:column;gap:10px}
+.notes label{font-weight:600}
+.notes textarea{width:100%;min-height:170px;resize:vertical;padding:14px 16px;border:1.5px solid var(--line);border-radius:14px;background:var(--stage);color:var(--ink);font:inherit}
+.notes textarea::placeholder{color:var(--soft);opacity:.85}
+.notes textarea:focus-visible,.notes button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.notes .row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.notes button{padding:11px 24px;border:0;border-radius:999px;background:var(--acc);color:#17221b;font:600 16px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.notes button:disabled{opacity:.6;cursor:default}
+.notes .status{margin:0;font-weight:500;color:var(--ink)}
+.notes .private{margin:0;font-size:14px}
+.notes .trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 @media (prefers-reduced-motion:reduce){a.tree{transition:none}}
 </style>
 </head>
@@ -46,6 +65,30 @@ a.tree:hover .go{color:var(--ink)}
   <p>Pick a family to explore. Inside each tree, zoom around and click anyone to see their photos.</p>
 </header>
 <main id="list"></main>
+
+<section class="notes" aria-labelledby="notes-h">
+  <div class="notes-card">
+    <div>
+      <h2 id="notes-h">New data or corrections</h2>
+      <p>Spotted a mistake, or have something to add? Write it here. Every note is read, and the trees and the birthday calendar are updated by hand.</p>
+      <ul>
+        <li><b>Who it's about:</b> their name or nickname, and which family.</li>
+        <li><b>What to fix or add:</b> a birthday (day and month), a name spelling, parents, a husband or wife, a new baby, someone who has passed away.</li>
+        <li><b>Your name,</b> so we can ask you if something isn't clear.</li>
+      </ul>
+    </div>
+    <form id="notes-form" novalidate>
+      <label for="note">Your note</label>
+      <textarea id="note" name="note" maxlength="5000" required placeholder="Example: Juan dela Cruz (Jun), AlfonEsp family. His birthday is March 5, not March 4. His daughter Ana was born on June 2. From Maria."></textarea>
+      <div class="trap" aria-hidden="true"><label>Leave this empty <input id="notes-trap" tabindex="-1" autocomplete="off"></label></div>
+      <div class="row">
+        <button type="submit" id="notes-send">Send</button>
+        <p class="status" id="notes-status" role="status" aria-live="polite"></p>
+      </div>
+      <p class="private">Notes are private: they are not shown on this site.</p>
+    </form>
+  </div>
+</section>
 
 <script>
 {
@@ -91,6 +134,37 @@ document.getElementById('list').innerHTML = trees.map(t => `<a class="tree" href
   <div><h2>Birthdays</h2><p class="sub">Everyone's birthday, month by month</p></div>
   <span class="go">Open the calendar →</span>
 </a>`;
+}
+</script>
+
+<script>
+{
+/* New data or corrections: each note is saved as an answer to a private Google Form
+   ("Family tree: new data and corrections", in the site owner's Google Drive). Nothing is shown on the site.
+   The form takes anonymous answers; the box below posts straight to it. */
+const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSe9xwHXRSyd1nvoJKde1TXP8JL0Sjv-_eYBnVTNulWIn4pdDw/formResponse';
+const FIELD = 'entry.1966174591';
+const form = document.getElementById('notes-form');
+const box = document.getElementById('note');
+const send = document.getElementById('notes-send');
+const status = document.getElementById('notes-status');
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const text = box.value.trim();
+  if (!text) { status.textContent = 'Write your note first.'; box.focus(); return; }
+  if (document.getElementById('notes-trap').value) { box.value = ''; status.textContent = 'Thank you! Your note was saved.'; return; }
+  send.disabled = true; status.textContent = 'Sending…';
+  try {
+    // Google Forms gives no readable answer to other sites (no-cors), so a finished request counts as saved
+    await fetch(FORM, {method: 'POST', mode: 'no-cors', body: new URLSearchParams({[FIELD]: text})});
+    box.value = '';
+    status.textContent = 'Thank you! Your note was saved.';
+  } catch {
+    status.textContent = "Couldn't send. Check your internet connection and try again.";
+  } finally {
+    send.disabled = false;
+  }
+});
 }
 </script>
 </body>
