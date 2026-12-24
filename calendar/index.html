@@ -69,7 +69,7 @@ main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),
 .who{display:flex;flex-direction:column;gap:3px}
 .person{line-height:1.3}
 .known{color:var(--soft)}
-.heaven{display:inline-block;margin-left:6px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:600;color:var(--soft);background:var(--stage);vertical-align:1px}
+.heaven,.unsure{display:inline-block;margin-left:6px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:600;color:var(--soft);background:var(--stage);vertical-align:1px}
 .empty{color:var(--soft);font-size:14px;margin:0}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -87,7 +87,7 @@ main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),
 </section>
 <main class="wrap" id="months"></main>
 
-<script src="birthdays.js?v=3"></script>
+<script src="birthdays.js?v=4"></script>
 <script>
 {
 const B = Array.isArray(window.BIRTHDAYS) ? window.BIRTHDAYS : [];
@@ -98,9 +98,9 @@ const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
 const pad = n => String(n).padStart(2, '0');
 const todayKey = `${pad(today.getMonth() + 1)}-${pad(today.getDate())}`;
 
-// one line per person: their name, what the family calls them, and "in heaven"
+// one line per person: their name, what the family calls them, "in heaven" and "date not sure"
 const person = b => {
-  return `<div class="person">${esc(b.name)}${b.known ? ` <span class="known">· ${esc(b.known)}</span>` : ''}${b.heaven ? '<span class="heaven">in heaven</span>' : ''}</div>`;
+  return `<div class="person">${esc(b.name)}${b.known ? ` <span class="known">· ${esc(b.known)}</span>` : ''}${b.heaven ? '<span class="heaven">in heaven</span>' : ''}${b.unsure ? '<span class="unsure" title="The family may have greeted a day late or early">date not sure</span>' : ''}</div>`;
 };
 const byDay = new Map();
 for (const b of B) { if (!/^\d\d-\d\d$/.test(b.day)) continue; if (!byDay.has(b.day)) byDay.set(b.day, []); byDay.get(b.day).push(b); }

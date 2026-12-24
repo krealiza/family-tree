@@ -1,7 +1,7 @@
 /* Birthdays for the calendar page. Built from the family's birthday list by a script
    (family-data/scripts/build-calendar.mjs); edit the list there and run it again.
    day: 'MM-DD' (no year) · name: as shown · known: what the family calls them, when it differs
-   heaven: they have passed away */
+   heaven: they have passed away · unsure: the day is not certain */
 window.BIRTHDAYS = [
   {"day":"01-02","name":"Areid"},
   {"day":"01-02","name":"Atrot"},
@@ -95,7 +95,7 @@ window.BIRTHDAYS = [
   {"day":"10-09","name":"Ethan"},
   {"day":"10-10","name":"Zion"},
   {"day":"10-16","name":"Van"},
-  {"day":"10-22","name":"Al"},
+  {"day":"10-22","name":"Al","unsure":true},
   {"day":"10-25","name":"Elena Nieves"},
   {"day":"10-31","name":"Awesome Karlett Realiza"},
   {"day":"10-31","name":"Charyn"},
