@@ -31,6 +31,38 @@ window.FAMILY = {
     {id: 'desamparados-baje-gahum', name: 'Desamparados Baje Gahum', parents: ['alfonso-malacat-baje', 'esperanza-dangcalan-baje'], spouse: 'tiburcio-gahum', note: 'Known as Lola Ados.'},
     {id: 'tiburcio-gahum', name: 'Tiburcio Gahum', note: 'Known as Lolo Bo.'},
 
+    // Caridad and Lorenzo's children, and the people they married
+    {id: 'bensueto-acoymo', name: 'Bensueto Acoymo', parents: ['caridad-baje-acoymo', 'lorenzo-quizo-acoymo'], spouse: 'luz-tabilon-acoymo'},
+    {id: 'luz-tabilon-acoymo', name: 'Luz Tabilon Acoymo', birthday: '03-23'},
+    {id: 'elena-nieves', name: 'Elena Nieves', birthday: '10-25', parents: ['caridad-baje-acoymo', 'lorenzo-quizo-acoymo'], spouse: 'edgar-nieves', note: 'Known as Len.'},
+    {id: 'edgar-nieves', name: 'Edgar Nieves', birthday: '08-05', note: 'Known as Nong Edgar.'},
+    {id: 'joselito-acoymo', name: 'Joselito Acoymo', birthday: '06-16', parents: ['caridad-baje-acoymo', 'lorenzo-quizo-acoymo'], spouse: 'leah-bael-acoymo', note: 'Known as Tedoy (Ted).'},
+    {id: 'leah-bael-acoymo', name: 'Leah Bael Acoymo', birthday: '11-30'},
+    {id: 'daniel-acoymo', name: 'Daniel Acoymo', birthday: '07-21', parents: ['caridad-baje-acoymo', 'lorenzo-quizo-acoymo'], note: 'Known as Uncle Dan.'},
+    {id: 'ernesto-acoymo', name: 'Ernesto Acoymo', birthday: '03-02', parents: ['caridad-baje-acoymo', 'lorenzo-quizo-acoymo'], spouse: 'mary-ann-cimatu-acoymo', note: 'Known as Ernie.'},
+    {id: 'mary-ann-cimatu-acoymo', name: 'Mary Ann Cimatu Acoymo', birthday: '08-18', note: 'Known as An (Lola Tits).'},
+    {id: 'paulo-acoymo', name: 'Paulo Acoymo', birthday: '08-11', parents: ['caridad-baje-acoymo', 'lorenzo-quizo-acoymo'], spouse: 'vivian-barillo', note: 'Known as Pol.'},
+    {id: 'vivian-barillo', name: 'Vivian Barillo'},
+
+    // Tiburcio and Desamparados's children, and the people they married
+    {id: 'hedeliza-gahum-saldon', name: 'Hedeliza Gahum Saldon', birthday: '01-14', parents: ['tiburcio-gahum', 'desamparados-baje-gahum'], spouse: 'francisco-galugo-saldon', note: 'Known as Manay Diza.'},
+    {id: 'francisco-galugo-saldon', name: 'Francisco Galugo Saldon'},
+    {id: 'flordeliza-gahum-sevilla', name: 'Flordeliza Gahum Sevilla', birthday: '04-24', parents: ['tiburcio-gahum', 'desamparados-baje-gahum'], spouse: 'jimmy-sevilla', note: 'Known as Manay Flor. Also married to Arteza.'},
+    {id: 'jimmy-sevilla', name: 'Jimmy Sevilla'},
+    {id: 'demosthenesa-gahum-de-guzman', name: 'Demosthenesa Gahum de Guzman', parents: ['tiburcio-gahum', 'desamparados-baje-gahum'], spouse: 'wilfredo-de-guzman-sr'},
+    {id: 'wilfredo-de-guzman-sr', name: 'Wilfredo de Guzman Sr.', birthday: '08-10', note: 'Known as Dodoy.'},
+    {id: 'emmanuel-gahum', name: 'Emmanuel Gahum', parents: ['tiburcio-gahum', 'desamparados-baje-gahum'], spouse: 'rosalie-gonzales-gahum'},
+    {id: 'rosalie-gonzales-gahum', name: 'Rosalie Gonzales Gahum', birthday: '05-21', note: 'Known as Sally.'},
+
+    // Bensueto and Luz's children and grandchildren
+    {id: 'chanabelle-acoymo-eldian', name: 'Chanabelle Acoymo Eldian', birthday: '04-22', parents: ['bensueto-acoymo', 'luz-tabilon-acoymo'], spouse: 'banban-eldian', note: 'Known as Chana.'},
+    {id: 'banban-eldian', name: 'Banban Eldian'},
+    {id: 'aanya-eldian', name: 'Aanya Eldian', birthday: '01-25', parents: ['chanabelle-acoymo-eldian', 'banban-eldian']},
+    {id: 'himawari-eldian', name: 'Himawari Eldian', birthday: '12-02', parents: ['chanabelle-acoymo-eldian', 'banban-eldian'], note: 'Known as Wari.'},
+    {id: 'louven-tabilon-acoymo', name: 'Louven Tabilon Acoymo', birthday: '09-11', parents: ['bensueto-acoymo', 'luz-tabilon-acoymo'], spouse: 'catherine-vallez', note: 'Known as Loy.'},
+    {id: 'catherine-vallez', name: 'Catherine Vallez', birthday: '08-14', note: 'Known as Cath (Ming Kath).'},
+    {id: 'uno', name: 'Uno', birthday: '12-01', parents: ['louven-tabilon-acoymo', 'catherine-vallez']},
+
     // Grandchildren, and the people they married
     {id: 'cel-realiza', name: 'Cel Realiza', birthday: '07-28', parents: ['cirilo-estera-realiza', 'felicisima-baje-realiza'], spouse: 'melchora-carabuena-realiza', photos: [{src: 'photos/cel-realiza-myheritage.jpg'}]},
     {id: 'melchora-carabuena-realiza', name: 'Melchora Carabuena Realiza', birthday: '01-06', photos: [{src: 'photos/melchora-carabuena-realiza-myheritage.jpg'}, {src: 'photos/melchora-carabuena-realiza-myheritage-2.jpg'}]},
