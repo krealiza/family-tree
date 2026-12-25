@@ -32,7 +32,7 @@ window.FAMILY = {
     {id: 'tiburcio-gahum', name: 'Tiburcio Gahum', note: 'Known as Lolo Bo.'},
 
     // Caridad and Lorenzo's children, and the people they married
-    {id: 'bensueto-acoymo', name: 'Bensueto Acoymo', parents: ['caridad-baje-acoymo', 'lorenzo-quizo-acoymo'], spouse: 'luz-tabilon-acoymo'},
+    {id: 'bensueto-acoymo', name: 'Bensueto Acoymo', birthday: '04-05', parents: ['caridad-baje-acoymo', 'lorenzo-quizo-acoymo'], spouse: 'luz-tabilon-acoymo', note: 'Known as Ben.'},
     {id: 'luz-tabilon-acoymo', name: 'Luz Tabilon Acoymo', birthday: '03-23'},
     {id: 'elena-nieves', name: 'Elena Nieves', birthday: '10-25', parents: ['caridad-baje-acoymo', 'lorenzo-quizo-acoymo'], spouse: 'edgar-nieves', note: 'Known as Len.'},
     {id: 'edgar-nieves', name: 'Edgar Nieves', birthday: '08-05', note: 'Known as Nong Edgar.'},
