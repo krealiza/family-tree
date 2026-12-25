@@ -59,9 +59,9 @@ window.FAMILY = {
     {id: 'banban-eldian', name: 'Banban Eldian'},
     {id: 'aanya-eldian', name: 'Aanya Eldian', birthday: '01-25', parents: ['chanabelle-acoymo-eldian', 'banban-eldian']},
     {id: 'himawari-eldian', name: 'Himawari Eldian', birthday: '12-02', parents: ['chanabelle-acoymo-eldian', 'banban-eldian'], note: 'Known as Wari.'},
-    {id: 'louven-tabilon-acoymo', name: 'Louven Tabilon Acoymo', birthday: '09-11', parents: ['bensueto-acoymo', 'luz-tabilon-acoymo'], spouse: 'catherine-vallez', note: 'Known as Loy.', photos: [{src: 'photos/louven-tabilon-acoymo.jpg', caption: 'Playing pickleball'}, {src: 'photos/louven-tabilon-acoymo-2.jpg', caption: 'In his fire protection uniform'}, {src: 'photos/louven-tabilon-acoymo-3.jpg', caption: 'With Uno'}]},
-    {id: 'catherine-vallez', name: 'Catherine Vallez', birthday: '08-14', note: 'Known as Cath (Ming Kath).', photos: [{src: 'photos/catherine-vallez.jpg', caption: 'At her graduation'}, {src: 'photos/catherine-vallez-2.jpg', caption: 'At a cafe'}, {src: 'photos/catherine-vallez-3.jpg', caption: 'At a viewpoint over the hills'}]},
-    {id: 'uno-joaquin-acoymo', name: 'Uno Joaquin Acoymo', birthday: '12-01', parents: ['louven-tabilon-acoymo', 'catherine-vallez']},
+    {id: 'louven-tabilon-acoymo', name: 'Louven Tabilon Acoymo', birthday: '09-11', parents: ['bensueto-acoymo', 'luz-tabilon-acoymo'], spouse: 'catherine-valles', note: 'Known as Loy.', photos: [{src: 'photos/louven-tabilon-acoymo.jpg', caption: 'Playing pickleball'}, {src: 'photos/louven-tabilon-acoymo-2.jpg', caption: 'In his fire protection uniform'}, {src: 'photos/louven-tabilon-acoymo-3.jpg', caption: 'With Uno'}]},
+    {id: 'catherine-valles', name: 'Catherine Valles', birthday: '08-14', note: 'Known as Cath (Ming Kath).', photos: [{src: 'photos/catherine-valles.jpg', caption: 'At her graduation'}, {src: 'photos/catherine-valles-2.jpg', caption: 'At a cafe'}, {src: 'photos/catherine-valles-3.jpg', caption: 'At a viewpoint over the hills'}]},
+    {id: 'uno-joaquin-acoymo', name: 'Uno Joaquin Acoymo', birthday: '12-01', parents: ['louven-tabilon-acoymo', 'catherine-valles']},
 
     // Grandchildren, and the people they married
     {id: 'cel-realiza', name: 'Cel Realiza', birthday: '07-28', parents: ['cirilo-estera-realiza', 'felicisima-baje-realiza'], spouse: 'melchora-carabuena-realiza', photos: [{src: 'photos/cel-realiza-myheritage.jpg'}]},
