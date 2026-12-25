@@ -33,35 +33,35 @@ window.FAMILY = {
 
     // Caridad and Lorenzo's children, and the people they married
     {id: 'bensueto-acoymo', name: 'Bensueto Acoymo', birthday: '04-05', parents: ['caridad-baje-acoymo', 'lorenzo-quizo-acoymo'], spouse: 'luz-tabilon-acoymo', note: 'Known as Ben.'},
-    {id: 'luz-tabilon-acoymo', name: 'Luz Tabilon Acoymo', birthday: '03-23'},
-    {id: 'elena-nieves', name: 'Elena Nieves', birthday: '10-25', parents: ['caridad-baje-acoymo', 'lorenzo-quizo-acoymo'], spouse: 'edgar-nieves', note: 'Known as Len.'},
-    {id: 'edgar-nieves', name: 'Edgar Nieves', birthday: '08-05', note: 'Known as Nong Edgar.'},
+    {id: 'luz-tabilon-acoymo', name: 'Luz Tabilon Acoymo', birthday: '03-23', photos: [{src: 'photos/luz-tabilon-acoymo.jpg', caption: 'Profile picture'}, {src: 'photos/luz-tabilon-acoymo-2.jpg', caption: 'Profile picture, 2022'}, {src: 'photos/luz-tabilon-acoymo-3.jpg', caption: 'By the Christmas tree'}]},
+    {id: 'elena-nieves', name: 'Elena Nieves', birthday: '10-25', parents: ['caridad-baje-acoymo', 'lorenzo-quizo-acoymo'], spouse: 'edgar-nieves', note: 'Known as Len.', photos: [{src: 'photos/elena-nieves.jpg', caption: 'Profile picture'}]},
+    {id: 'edgar-nieves', name: 'Edgar Nieves', birthday: '08-05', note: 'Known as Nong Edgar.', photos: [{src: 'photos/edgar-nieves.jpg', caption: 'Profile picture'}, {src: 'photos/edgar-nieves-2.jpg', caption: 'An old photo'}, {src: 'photos/edgar-nieves-3.jpg', caption: 'Profile picture, 2011'}]},
     {id: 'joselito-acoymo', name: 'Joselito Acoymo', birthday: '06-16', parents: ['caridad-baje-acoymo', 'lorenzo-quizo-acoymo'], spouse: 'leah-bael-acoymo', note: 'Known as Tedoy (Ted).'},
-    {id: 'leah-bael-acoymo', name: 'Leah Bael Acoymo', birthday: '11-30'},
+    {id: 'leah-bael-acoymo', name: 'Leah Bael Acoymo', birthday: '11-30', photos: [{src: 'photos/leah-bael-acoymo.jpg', caption: 'On her wedding day'}, {src: 'photos/leah-bael-acoymo-2.jpg', caption: 'Dressed up for a family occasion'}]},
     {id: 'daniel-acoymo', name: 'Daniel Acoymo', birthday: '07-21', parents: ['caridad-baje-acoymo', 'lorenzo-quizo-acoymo'], note: 'Known as Uncle Dan.'},
-    {id: 'ernesto-acoymo', name: 'Ernesto Acoymo', birthday: '03-02', parents: ['caridad-baje-acoymo', 'lorenzo-quizo-acoymo'], spouse: 'mary-ann-cimatu-acoymo', note: 'Known as Ernie.'},
-    {id: 'mary-ann-cimatu-acoymo', name: 'Mary Ann Cimatu Acoymo', birthday: '08-18', note: 'Known as An (Lola Tits).'},
-    {id: 'paulo-acoymo', name: 'Paulo Acoymo', birthday: '08-11', parents: ['caridad-baje-acoymo', 'lorenzo-quizo-acoymo'], spouse: 'vivian-barillo', note: 'Known as Pol.'},
+    {id: 'ernesto-acoymo', name: 'Ernesto Acoymo', birthday: '03-02', parents: ['caridad-baje-acoymo', 'lorenzo-quizo-acoymo'], spouse: 'mary-ann-cimatu-acoymo', note: 'Known as Ernie.', photos: [{src: 'photos/ernesto-acoymo.jpg', caption: 'Selfie'}, {src: 'photos/ernesto-acoymo-2.jpg', caption: 'At a restaurant in Mahayag'}, {src: 'photos/ernesto-acoymo-3.jpg', caption: 'Selfie, 2023'}]},
+    {id: 'mary-ann-cimatu-acoymo', name: 'Mary Ann Cimatu Acoymo', birthday: '08-18', note: 'Known as An (Lola Tits).', photos: [{src: 'photos/mary-ann-cimatu-acoymo.jpg', caption: 'Profile picture, 2026'}, {src: 'photos/mary-ann-cimatu-acoymo-2.jpg', caption: 'With Ernie, 2023'}, {src: 'photos/mary-ann-cimatu-acoymo-3.jpg', caption: 'By the sea, 2020'}]},
+    {id: 'paulo-acoymo', name: 'Paulo Acoymo', birthday: '08-11', parents: ['caridad-baje-acoymo', 'lorenzo-quizo-acoymo'], spouse: 'vivian-barillo', note: 'Known as Pol.', photos: [{src: 'photos/paulo-acoymo.jpg', caption: 'By the pool at night, 2026'}, {src: 'photos/paulo-acoymo-2.jpg', caption: 'At the office, 2020'}, {src: 'photos/paulo-acoymo-3.jpg', caption: 'Selfie, 2018'}]},
     {id: 'vivian-barillo', name: 'Vivian Barillo'},
 
     // Tiburcio and Desamparados's children, and the people they married
-    {id: 'hedeliza-gahum-saldon', name: 'Hedeliza Gahum Saldon', birthday: '01-14', parents: ['tiburcio-gahum', 'desamparados-baje-gahum'], spouse: 'francisco-galugo-saldon', note: 'Known as Manay Diza.'},
+    {id: 'hedeliza-gahum-saldon', name: 'Hedeliza Gahum Saldon', birthday: '01-14', parents: ['tiburcio-gahum', 'desamparados-baje-gahum'], spouse: 'francisco-galugo-saldon', note: 'Known as Manay Diza.', photos: [{src: 'photos/hedeliza-gahum-saldon.jpg', caption: 'Profile picture, 2024'}]},
     {id: 'francisco-galugo-saldon', name: 'Francisco Galugo Saldon'},
     {id: 'flordeliza-gahum-sevilla', name: 'Flordeliza Gahum Sevilla', birthday: '04-24', parents: ['tiburcio-gahum', 'desamparados-baje-gahum'], spouse: 'jimmy-sevilla', note: 'Known as Manay Flor. Also married to Arteza.'},
     {id: 'jimmy-sevilla', name: 'Jimmy Sevilla'},
     {id: 'demosthenesa-gahum-de-guzman', name: 'Demosthenesa Gahum de Guzman', parents: ['tiburcio-gahum', 'desamparados-baje-gahum'], spouse: 'wilfredo-de-guzman-sr'},
     {id: 'wilfredo-de-guzman-sr', name: 'Wilfredo de Guzman Sr.', birthday: '08-10', note: 'Known as Dodoy.'},
     {id: 'emmanuel-gahum', name: 'Emmanuel Gahum', parents: ['tiburcio-gahum', 'desamparados-baje-gahum'], spouse: 'rosalie-gonzales-gahum'},
-    {id: 'rosalie-gonzales-gahum', name: 'Rosalie Gonzales Gahum', birthday: '05-21', note: 'Known as Sally.'},
+    {id: 'rosalie-gonzales-gahum', name: 'Rosalie Gonzales Gahum', birthday: '05-21', note: 'Known as Sally.', photos: [{src: 'photos/rosalie-gonzales-gahum.jpg', caption: 'In a garden, 2026'}, {src: 'photos/rosalie-gonzales-gahum-2.jpg', caption: 'By a Christmas tree, 2024'}]},
 
     // Bensueto and Luz's children and grandchildren
     {id: 'chanabelle-acoymo-eldian', name: 'Chanabelle Acoymo Eldian', birthday: '04-22', parents: ['bensueto-acoymo', 'luz-tabilon-acoymo'], spouse: 'banban-eldian', note: 'Known as Chana.'},
     {id: 'banban-eldian', name: 'Banban Eldian'},
     {id: 'aanya-eldian', name: 'Aanya Eldian', birthday: '01-25', parents: ['chanabelle-acoymo-eldian', 'banban-eldian']},
     {id: 'himawari-eldian', name: 'Himawari Eldian', birthday: '12-02', parents: ['chanabelle-acoymo-eldian', 'banban-eldian'], note: 'Known as Wari.'},
-    {id: 'louven-tabilon-acoymo', name: 'Louven Tabilon Acoymo', birthday: '09-11', parents: ['bensueto-acoymo', 'luz-tabilon-acoymo'], spouse: 'catherine-vallez', note: 'Known as Loy.'},
-    {id: 'catherine-vallez', name: 'Catherine Vallez', birthday: '08-14', note: 'Known as Cath (Ming Kath).'},
-    {id: 'uno', name: 'Uno', birthday: '12-01', parents: ['louven-tabilon-acoymo', 'catherine-vallez']},
+    {id: 'louven-tabilon-acoymo', name: 'Louven Tabilon Acoymo', birthday: '09-11', parents: ['bensueto-acoymo', 'luz-tabilon-acoymo'], spouse: 'catherine-vallez', note: 'Known as Loy.', photos: [{src: 'photos/louven-tabilon-acoymo.jpg', caption: 'Playing pickleball'}, {src: 'photos/louven-tabilon-acoymo-2.jpg', caption: 'In his fire protection uniform'}, {src: 'photos/louven-tabilon-acoymo-3.jpg', caption: 'With Uno'}]},
+    {id: 'catherine-vallez', name: 'Catherine Vallez', birthday: '08-14', note: 'Known as Cath (Ming Kath).', photos: [{src: 'photos/catherine-vallez.jpg', caption: 'At her graduation'}, {src: 'photos/catherine-vallez-2.jpg', caption: 'At a cafe'}, {src: 'photos/catherine-vallez-3.jpg', caption: 'At a viewpoint over the hills'}]},
+    {id: 'uno-joaquin-acoymo', name: 'Uno Joaquin Acoymo', birthday: '12-01', parents: ['louven-tabilon-acoymo', 'catherine-vallez']},
 
     // Grandchildren, and the people they married
     {id: 'cel-realiza', name: 'Cel Realiza', birthday: '07-28', parents: ['cirilo-estera-realiza', 'felicisima-baje-realiza'], spouse: 'melchora-carabuena-realiza', photos: [{src: 'photos/cel-realiza-myheritage.jpg'}]},
