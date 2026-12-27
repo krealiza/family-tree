@@ -50,7 +50,7 @@ window.BIRTHDAYS = [
   {"day":"06-06","name":"Babe"},
   {"day":"06-16","name":"Jong"},
   {"day":"06-16","name":"Manoy Frank","heaven":true},
-  {"day":"06-16","name":"Ted","heaven":true},
+  {"day":"06-16","name":"Tedoy","known":"Ted","heaven":true},
   {"day":"06-17","name":"Win"},
   {"day":"06-19","name":"Filjun"},
   {"day":"06-21","name":"Eve"},
