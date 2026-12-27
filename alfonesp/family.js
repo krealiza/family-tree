@@ -53,6 +53,7 @@ window.FAMILY = {
     {id: 'wilfredo-de-guzman-sr', name: 'Wilfredo de Guzman Sr.', birthday: '08-10', note: 'Known as Dodoy.'},
     {id: 'emmanuel-gahum', name: 'Emmanuel Gahum', parents: ['tiburcio-gahum', 'desamparados-baje-gahum'], spouse: 'rosalie-gonzales-gahum'},
     {id: 'rosalie-gonzales-gahum', name: 'Rosalie Gonzales Gahum', birthday: '05-21', note: 'Known as Sally.', photos: [{src: 'photos/rosalie-gonzales-gahum.jpg', caption: 'In a garden, 2026'}, {src: 'photos/rosalie-gonzales-gahum-2.jpg', caption: 'By a Christmas tree, 2024'}]},
+    {id: 'rizza-gonzales-gahum', name: 'Rizza Gonzales Gahum', birthday: '12-27', parents: ['emmanuel-gahum', 'rosalie-gonzales-gahum']},
 
     // Bensueto and Luz's children and grandchildren
     {id: 'chanabelle-acoymo-eldian', name: 'Chanabelle Acoymo Eldian', birthday: '04-22', parents: ['bensueto-acoymo', 'luz-tabilon-acoymo'], spouse: 'banban-eldian', note: 'Known as Chana.'},

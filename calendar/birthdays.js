@@ -110,5 +110,6 @@ window.BIRTHDAYS = [
   {"day":"12-02","name":"Wari"},
   {"day":"12-11","name":"Den"},
   {"day":"12-19","name":"Nicole"},
-  {"day":"12-22","name":"King"}
+  {"day":"12-22","name":"King"},
+  {"day":"12-27","name":"Rizza"}
 ];
